@@ -3,22 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twitter Advanced Search Builder — Free, No Signup | TweetQuery</title>
-<meta name="description" content="Turn X (Twitter)'s hidden search operators into a simple form: date range, account, engagement, media and more. Build the query, open it on X. Free, no account needed.">
+<title>TweetQuery — Twitter Automation &amp; Management Tools</title>
+<meta name="description" content="Write tweets with AI, schedule them, and bulk-clean likes, follows, and old posts. Search X with 23 advanced filters — free, no card required.">
 <link rel="canonical" href="https://tweetquery.com/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235046E5'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home-v2.css">
 </head>
-<body class="home">
+<body class="v2">
 
-<!-- 1. NAV -->
-<header class="top home-top" id="nav">
-  <div class="wrap home-nav">
-    <a class="brand" href="./">Tweet<span>Query</span></a>
-    <nav class="home-links" aria-label="Main navigation">
-      <details class="nav-drop">
-        <summary>Tools <span class="chev" aria-hidden="true">▾</span></summary>
-        <div class="nav-drop-panel">
+<!-- 1. HERO + NAV -->
+<header class="v2-nav" id="nav">
+  <div class="v2-nav-pill">
+    <a class="v2-brand" href="./">
+      <svg class="v2-swirl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M7.5 13.5c1.6 2.6 5.3 3.4 8.2 1.3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+      TweetQuery
+    </a>
+    <nav class="v2-nav-links" aria-label="Main navigation">
+      <details class="v2-drop">
+        <summary>Tools <span class="v2-chev" aria-hidden="true">▾</span></summary>
+        <div class="v2-drop-panel">
           <a href="tools/">All free tools</a>
           <a href="tools/#video-tool">X video downloader</a>
           <a href="tools/#shot-tool">Tweet screenshots</a>
@@ -29,11 +33,12 @@
       </details>
       <a href="#builder">Tweet Search</a>
       <a href="pricing/">Pricing</a>
-      <a class="nav-login" href="pricing/">Log in <span class="soon-mini">soon</span></a>
+      <a href="pricing/">Log in <span class="v2-soon-mini">soon</span></a>
     </nav>
-    <details class="mobile-nav">
+    <a class="v2-nav-cta" href="#builder">Start free</a>
+    <details class="v2-mnav">
       <summary aria-label="Open menu">☰</summary>
-      <div class="mobile-nav-panel">
+      <div class="v2-mnav-panel">
         <a href="#builder">Tweet Search</a>
         <a href="tools/">All free tools</a>
         <a href="tools/#video-tool">X video downloader</a>
@@ -42,320 +47,444 @@
         <a href="tools/#bio-tool">Bio generator</a>
         <a href="tools/#handle-tool">Handle generator</a>
         <a href="pricing/">Pricing</a>
-        <a href="pricing/">Log in <span class="soon-mini">soon</span></a>
+        <a href="pricing/">Log in <span class="v2-soon-mini">soon</span></a>
       </div>
     </details>
-    <a class="btn btn-primary home-cta" href="#builder">Start free</a>
   </div>
 </header>
 
 <main>
 
-<!-- 2. HERO + live product preview (the working search builder) -->
-<section class="hero wrap" id="hero">
-  <div class="eyebrow">THE X SEARCH WORKSPACE</div>
-  <h1>Search X like you mean it.<br><em>Without fighting the syntax.</em></h1>
-  <p class="sub">TweetQuery turns 23 advanced X search operators into a form you can actually fill in. Build the query, open it on X, and get back to the research — free, no account.</p>
-  <div class="cta-row">
-    <a class="btn btn-primary" href="#builder">Build a search — free</a>
-    <a class="btn btn-secondary" href="tools/">Explore free tools</a>
-  </div>
-  <p class="hero-note">The builder is live below. AI writing, scheduling and cleanup are in development.</p>
-
-  <div class="preview">
-    <div class="preview-bar">
-      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>tweetquery.com · advanced search builder</span>
-      <span class="preview-tag">LIVE · NO SIGNUP</span>
+<!-- HERO -->
+<section class="v2-hero" id="hero">
+  <div class="v2-wrap v2-hero-grid">
+    <div class="v2-hero-copy">
+      <h1>Twitter<br>Automation &amp;<br>Management<br>Tools</h1>
+      <p class="v2-hero-sub">Write tweets with AI, schedule them, and bulk-clean likes, follows, and old posts with our browser extension. Free plan, no card required.</p>
+      <div class="v2-cta-row">
+        <a class="v2-btn v2-btn-primary" href="#builder">Get Started Free <span aria-hidden="true">→</span></a>
+        <a class="v2-text-link" href="pricing/">See plans from $9/month <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="v2-hero-note">The advanced search builder is live today. AI writing, scheduling and cleanup are coming soon.</p>
     </div>
-    <div class="card builder" id="builder">
-      <div class="bhead">
-        <h2>Advanced Tweet Search</h2>
-        <div class="bactions">
-          <button class="ghost" id="reset">Reset</button>
-          <button class="primary" id="search">Search on X</button>
+    <div class="v2-hero-visual" aria-hidden="true">
+      <div class="v2-lav v2-hero-lav">
+        <div class="v2-browser">
+          <div class="v2-browser-bar">
+            <span class="v2-dots"><i></i><i></i><i></i></span>
+            <span class="v2-browser-url">tweetquery.com / search</span>
+          </div>
+          <div class="v2-browser-body">
+            <div class="v2-ui-top"><span class="v2-ui-logo">TQ</span><b>TweetQuery</b><span class="v2-ui-tab active">Search</span><span class="v2-ui-tab">Tools</span></div>
+            <div class="v2-ui-title">Advanced Tweet Search</div>
+            <div class="v2-ui-row"><span>Words</span><span class="v2-ui-field">climate tech</span></div>
+            <div class="v2-ui-row"><span>From date</span><span class="v2-ui-field">2026-01-01</span></div>
+            <div class="v2-ui-row"><span>Min likes</span><span class="v2-ui-field">500</span></div>
+            <div class="v2-ui-chips"><span>from:handle</span><span>filter:images</span></div>
+            <div class="v2-ui-query">climate tech since:2026-01-01 min_faves:500</div>
+            <div class="v2-ui-go">Search on X →</div>
+          </div>
+        </div>
+        <div class="v2-tweet-card">
+          <div class="v2-tc-top"><span class="v2-avatar">J</span><div><b>Jane Chen</b><span>@janechen · 2h</span></div></div>
+          <p>Found the exact posts I needed in under a minute. No search syntax memorized.</p>
+          <div class="v2-tc-actions"><span>↻ 12</span><span>♥ 48</span><span>⇄ 7</span></div>
+        </div>
+        <svg class="v2-arc" viewBox="0 0 240 180" fill="none"><path d="M20 20 C120 10 220 60 210 160" stroke="#5046E5" stroke-width="2" stroke-dasharray="3 7" opacity=".55"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- trust strip -->
+<section class="v2-trust" id="social-proof">
+  <div class="v2-wrap v2-trust-grid">
+    <div class="v2-trust-item">
+      <span class="v2-trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.4-3.2 2.7-5 5.5-5s5.1 1.8 5.5 5M16 6.5a3 3 0 0 1 0 5.8M17.2 14.5c2 .7 3.2 2.3 3.4 4.5"/></svg></span>
+      <span>Trusted by 14,000+ signed-up users</span>
+    </div>
+    <div class="v2-trust-item">
+      <span class="v2-trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg></span>
+      <span>We never ask for your X password</span>
+    </div>
+    <div class="v2-trust-item">
+      <span class="v2-trust-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="14.5" width="7" height="5" rx="1.6"/><rect x="13.5" y="14.5" width="7" height="5" rx="1.6"/></svg></span>
+      <span>15 tools and 3 extensions in one account</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. TOOLKIT -->
+<section class="v2-section v2-gray" id="toolkit">
+  <div class="v2-wrap">
+    <div class="v2-sec-head">
+      <div class="v2-eyebrow"><span class="v2-sq"></span> THE TOOLKIT</div>
+      <h2>Twitter automation tools for the whole account</h2>
+      <p>Write, publish, search and clean up from one place. Fifteen tools, three browser extensions and a handful of bulk actions — built for people who use X every day.</p>
+    </div>
+    <div class="v2-stats">
+      <div class="v2-stat"><b>15</b><span>tools in one workspace</span></div>
+      <div class="v2-stat"><b>3</b><span>browser extensions</span></div>
+      <div class="v2-stat"><b>6</b><span>bulk cleanup actions</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DIFFERENCE -->
+<section class="v2-section v2-dark" id="difference">
+  <div class="v2-wrap">
+    <div class="v2-sec-head">
+      <div class="v2-eyebrow v2-eyebrow-lav">THE DIFFERENCE</div>
+      <h2 class="v2-light">Your week on X, with and without TweetQuery</h2>
+    </div>
+    <div class="v2-week-card">
+      <div class="v2-week-scroll">
+        <div class="v2-week-grid">
+          <div class="v2-week-corner"></div>
+          <div class="v2-day">MON</div><div class="v2-day">TUE</div><div class="v2-day">WED</div><div class="v2-day">THU</div><div class="v2-day">FRI</div><div class="v2-day">SAT</div><div class="v2-day">SUN</div>
+          <div class="v2-week-label">WITHOUT</div>
+          <div class="v2-cell"><i class="v2-dash v2-orange"></i></div><div class="v2-cell"><i class="v2-dash v2-orange"></i></div><div class="v2-cell"></div><div class="v2-cell"><i class="v2-dash v2-orange"></i></div><div class="v2-cell"><i class="v2-dash v2-orange"></i></div><div class="v2-cell"></div><div class="v2-cell"><i class="v2-dash v2-orange"></i></div>
+          <div class="v2-week-label">WITH TWEETQUERY</div>
+          <div class="v2-cell"><i class="v2-bar"></i></div><div class="v2-cell"><i class="v2-bar"></i></div><div class="v2-cell"><i class="v2-bar"></i></div><div class="v2-cell"><i class="v2-bar"></i></div><div class="v2-cell"><i class="v2-bar"></i></div><div class="v2-cell"><i class="v2-bar"></i></div><div class="v2-cell"><i class="v2-bar"></i></div>
         </div>
       </div>
-      <div class="grid" id="groups"><!-- groups injected by app.js --></div>
-      <div class="querybar">
-        <label for="query">Your search query</label>
-        <div class="querybox">
-          <div id="query" class="empty">Start adding filters — your query appears here.</div>
-          <button class="primary" id="copy">Copy</button>
+    </div>
+    <div class="v2-compare">
+      <div class="v2-compare-row"><span class="v2-no">✗</span><span>Scattered posts and gaps all week</span><span class="v2-yes">✓</span><span>A steady post every single day</span></div>
+      <div class="v2-compare-row"><span class="v2-no">✗</span><span>Rewriting the same search syntax by hand</span><span class="v2-yes">✓</span><span>Fill a form, get a valid X query</span></div>
+      <div class="v2-compare-row"><span class="v2-no">✗</span><span>Old likes and follows pile up forever</span><span class="v2-yes">✓</span><span>Smart filters make cleanup a routine</span></div>
+      <div class="v2-compare-row"><span class="v2-no">✗</span><span>Bookmarks lost somewhere in the feed</span><span class="v2-yes">✓</span><span>Every saved post stays findable</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CREATE -->
+<section class="v2-section v2-feature" id="create">
+  <div class="v2-wrap v2-feature-grid">
+    <div class="v2-feature-copy">
+      <div class="v2-eyebrow">CREATE</div>
+      <div class="v2-title-row"><h2>Write tweets people actually read</h2><span class="v2-badge-soon">Coming soon</span></div>
+      <p>Turn a rough idea into a post with a clear hook, the right tone and keywords that fit your niche. Draft single tweets or whole threads without starting from a blank box.</p>
+      <ul class="v2-checks">
+        <li>Pick a tone, add keywords, get a draft you can edit</li>
+        <li>Write threads with a natural flow from post to post</li>
+        <li>Keep every draft consistent with your voice</li>
+      </ul>
+    </div>
+    <div class="v2-lav v2-feature-visual" aria-hidden="true">
+      <div class="v2-prompt-card">
+        <div class="v2-card-label">PROMPT</div>
+        <div class="v2-chips"><span class="v2-chip v2-chip-strong">Tone: Excited</span><span class="v2-chip">#buildinpublic</span><span class="v2-chip">#launch</span></div>
+        <p>Write a launch tweet about a new X search tool. Keep it short and specific.</p>
+      </div>
+      <div class="v2-tweet-card v2-tweet-output">
+        <div class="v2-tc-top"><span class="v2-avatar">T</span><div><b>TweetQuery</b><span>@tweetquery · now</span></div></div>
+        <p>We just made advanced X search a fill-in-the-blank form. 23 filters, zero syntax to memorize — and it's free.</p>
+        <div class="v2-out-actions"><span>Tweet this</span><span>Copy</span><span>Send to Scheduler</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PUBLISH -->
+<section class="v2-section v2-feature" id="publish">
+  <div class="v2-wrap v2-feature-grid v2-feature-reverse">
+    <div class="v2-lav v2-feature-visual" aria-hidden="true">
+      <div class="v2-scheduler">
+        <div class="v2-sched-head">SCHEDULER <span>September</span></div>
+        <div class="v2-sched-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div class="v2-sched-grid">
+          <i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i>
+          <i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i>
+          <i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i>
         </div>
-        <div class="counts" id="counts">0 operators</div>
+        <div class="v2-sched-queue"><span>09:00</span><span>Launch thread · 1/3</span><i></i></div>
+        <div class="v2-sched-queue"><span>12:30</span><span>Follow-up post</span><i></i></div>
       </div>
+      <div class="v2-float-pill">Posts through X's official API</div>
     </div>
-  </div>
-</section>
-
-<!-- 3. SOCIAL PROOF STRIP -->
-<section class="proof" id="social-proof">
-  <div class="wrap proof-grid">
-    <div class="proof-item"><span class="proof-mark">23</span><span>Filters in one form — no syntax to memorize</span></div>
-    <div class="proof-item"><span class="proof-mark">$0</span><span>Free forever. No account, no card, no waitlist</span></div>
-    <div class="proof-item"><span class="proof-mark">→X</span><span>Your query opens on X. We don't scrape or store posts</span></div>
-  </div>
-</section>
-
-<!-- 4. THE TOOLKIT -->
-<section class="wrap" id="toolkit">
-  <div class="sec-head">
-    <div class="kicker">THE TOOLKIT</div>
-    <h2>One form. Every search operator you actually need.</h2>
-    <p>Twitter advanced search lets you narrow results by words, account, date range, engagement and media instead of scrolling a keyword feed. TweetQuery exposes all 23 filters as plain fields, writes the X search syntax for you, and opens the results on X.</p>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>23</b><span>filters in one form</span></div>
-    <div class="stat"><b>$0</b><span>no signup, no card</span></div>
-    <div class="stat"><b>71</b><span>languages supported</span></div>
-  </div>
-</section>
-
-<!-- 5. THE DIFFERENCE -->
-<section class="wrap" id="difference">
-  <div class="sec-head">
-    <div class="kicker">THE DIFFERENCE</div>
-    <h2>The same search. Two very different afternoons.</h2>
-    <p>Nothing magic happens behind the scenes — we just take the typing out of X's own search language.</p>
-  </div>
-  <div class="diff">
-    <div class="diff-card no">
-      <h3>Without TweetQuery</h3>
-      <ul>
-        <li>Remember which operators still work after the rebrand</li>
-        <li>Guess at <code>since:</code>, <code>min_faves:</code> and <code>filter:</code> syntax</li>
-        <li>Rebuild the query by hand every time the topic changes</li>
-        <li>Scroll thousands of posts hoping the right one appears</li>
-      </ul>
-    </div>
-    <div class="diff-card yes">
-      <h3>With TweetQuery</h3>
-      <ul>
-        <li>Fill in fields — words, accounts, dates, engagement, media</li>
-        <li>Watch the correct X query build itself as you type</li>
-        <li>Copy it or open the results on X in one click</li>
-        <li>Save nothing, install nothing, pay nothing</li>
+    <div class="v2-feature-copy">
+      <div class="v2-eyebrow">PUBLISH</div>
+      <div class="v2-title-row"><h2>Schedule tweets and threads that post themselves</h2><span class="v2-badge-soon">Coming soon</span></div>
+      <p>Write when it suits you and let the schedule handle the rest. Queue a single post or a whole thread, then adjust the timing whenever you like.</p>
+      <ul class="v2-checks">
+        <li>Drag posts into a simple weekly calendar</li>
+        <li>Queue threads with one click and preview the order</li>
+        <li>Publish through X's official API — no password sharing</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- 6. FEATURE BLOCKS -->
-<section class="wrap" id="features">
-  <div class="sec-head">
-    <div class="kicker">THE PLATFORM</div>
-    <h2>Everything around your X workflow.</h2>
-    <p>One part is live today. The rest is in development — plainly labeled, with the pricing it will have when it ships.</p>
-  </div>
-  <div class="feature-grid">
-    <article class="feature-card">
-      <span class="soon-pill">COMING SOON</span>
-      <h3>Create</h3>
-      <h4>AI tweet writing</h4>
-      <p>Draft posts and threads in your own voice. In development — not available yet.</p>
-      <a href="pricing/">See pricing <span aria-hidden="true">→</span></a>
-    </article>
-    <article class="feature-card">
-      <span class="soon-pill">COMING SOON</span>
-      <h3>Publish</h3>
-      <h4>Schedule posts &amp; threads</h4>
-      <p>Write when it suits you, publish on schedule. In development — not available yet.</p>
-      <a href="pricing/">See pricing <span aria-hidden="true">→</span></a>
-    </article>
-    <article class="feature-card">
-      <span class="soon-pill">COMING SOON</span>
-      <h3>Clean</h3>
-      <h4>Bulk cleanup</h4>
-      <p>Clear old posts and likes you can't clear by hand. In development — not available yet.</p>
-      <a href="pricing/">See pricing <span aria-hidden="true">→</span></a>
-    </article>
-    <article class="feature-card">
-      <span class="soon-pill">COMING SOON</span>
-      <h3>Organize</h3>
-      <h4>Bookmark manager</h4>
-      <p>Sort and revisit the posts you saved. In development — not available yet.</p>
-      <a href="pricing/">See pricing <span aria-hidden="true">→</span></a>
-    </article>
-    <article class="feature-card live">
-      <span class="live-pill">LIVE NOW · FREE</span>
-      <h3>Search</h3>
-      <h4>Advanced search builder</h4>
-      <p>23 filters, written as a real X query as you type. Open the results on X, no login needed. This is the flagship tool.</p>
-      <a href="#builder">Open the builder <span aria-hidden="true">→</span></a>
-    </article>
-  </div>
-  <p class="fineprint">Browser extension: <b>Coming soon</b> — <a href="pricing/">see pricing</a>. Nothing above is faked: only the search builder and the free tools below are live.</p>
-</section>
-
-<!-- 7. FREE TOOLS -->
-<section class="wrap" id="free-tools">
-  <div class="sec-head">
-    <div class="kicker">FREE TOOLS, NO ACCOUNT NEEDED</div>
-    <h2>Quick jobs, done in the browser.</h2>
-    <p>Five utilities at <a href="tools/">/tools/</a>. No signup, no card. The generators run locally in your browser; the video resolver runs on our server.</p>
-  </div>
-  <div class="tool-grid">
-    <a class="tool-card" href="tools/#video-tool"><h3>X video downloader</h3><p>Paste a public post link and pull its video.</p><span>Open tool →</span></a>
-    <a class="tool-card" href="tools/#shot-tool"><h3>Tweet screenshots</h3><p>Style a clean, shareable image from text you supply.</p><span>Open tool →</span></a>
-    <a class="tool-card" href="tools/#hashtag-tool"><h3>Hashtag generator</h3><p>Turn a topic into a set of relevant hashtags.</p><span>Open tool →</span></a>
-    <a class="tool-card" href="tools/#bio-tool"><h3>Bio generator</h3><p>Get a ready-to-paste bio in a tone you choose.</p><span>Open tool →</span></a>
-    <a class="tool-card" href="tools/#handle-tool"><h3>Handle generator</h3><p>Username ideas to try. X checks availability at signup.</p><span>Open tool →</span></a>
-  </div>
-</section>
-
-<!-- 8. MADE FOR THE WAY YOU USE X -->
-<section class="wrap" id="audiences">
-  <div class="sec-head">
-    <div class="kicker">MADE FOR THE WAY YOU USE X</div>
-    <h2>Different jobs, same search box.</h2>
-    <p>Start with the builder, then use the guides to go deeper on the thing you're actually trying to find.</p>
-  </div>
-  <div class="audience-grid">
-    <article class="audience-card">
-      <h3>Creators</h3>
-      <p>Find the questions your audience is already asking, and the posts that landed for other people in your niche.</p>
-      <a href="find-questions/">Find questions people ask →</a>
-    </article>
-    <article class="audience-card">
-      <h3>Brands</h3>
-      <p>Catch untagged mentions, separate complaints from praise, and watch what happened during a launch window.</p>
-      <a href="brand-monitoring/">Brand monitoring on X →</a>
-    </article>
-    <article class="audience-card">
-      <h3>Agencies</h3>
-      <p>Research a client's competitors, their top content, and the gaps your client can own — without a paid dashboard.</p>
-      <a href="competitor-research/">Competitor research →</a>
-    </article>
-  </div>
-</section>
-
-<!-- 9. HOW IT WORKS -->
-<section class="wrap" id="how-it-works">
-  <div class="sec-head">
-    <div class="kicker">HOW IT WORKS</div>
-    <h2>Three steps from question to results.</h2>
-  </div>
-  <div class="step-grid">
-    <div class="step"><span>01</span><h3>Pick your filters</h3><p>Words, phrases, accounts, dates, engagement, media, location — fill in only what matters.</p></div>
-    <div class="step"><span>02</span><h3>Get the query</h3><p>The builder writes valid X search syntax live. Copy it, or click "Search on X".</p></div>
-    <div class="step"><span>03</span><h3>Read the results on X</h3><p>X serves the actual posts in a new tab. We don't hold your data or a copy of the feed.</p></div>
-  </div>
-  <div class="promises">
-    <b>Our promises</b>
-    <ul>
-      <li>No account needed, ever</li>
-      <li>No scraping and no stored searches</li>
-      <li>Free and unlimited — all 23 filters</li>
-      <li>Nothing to install; works in any modern browser</li>
-    </ul>
-  </div>
-
-  <details class="fold">
-    <summary>Searches worth saving</summary>
-    <div class="fold-body">
-      <p>Combinations you'll set up once and reuse. Point them at your own brand, or at a topic you're researching.</p>
-      <div class="recipes">
-        <div class="recipe"><h4>Brand mentions nobody tagged</h4><p>Any of these words: your brand + misspellings. Exclude: your own handle.</p></div>
-        <div class="recipe"><h4>Posts that actually landed</h4><p>All of these words: your topic. Min likes: 500.</p></div>
-        <div class="recipe"><h4>Questions people are asking</h4><p>Any of these words: your category. All of these words: how, best, recommend.</p></div>
-        <div class="recipe"><h4>One account on a topic</h4><p>From: the handle. All of these words: the topic.</p></div>
-        <div class="recipe"><h4>An event, as it happened</h4><p>Exact phrase: the event. From/To date: the window.</p></div>
-        <div class="recipe"><h4>Verified sources only</h4><p>Verified accounts only: on. Target domains: the publication's domain.</p></div>
+<!-- 6. CLEAN UP -->
+<section class="v2-section v2-feature" id="clean-up">
+  <div class="v2-wrap v2-feature-grid">
+    <div class="v2-feature-copy">
+      <div class="v2-eyebrow">CLEAN UP</div>
+      <div class="v2-title-row"><h2>Bulk-clean your account with smart filters</h2><span class="v2-badge-soon">Coming soon</span></div>
+      <p>Years of old posts, likes and follows don't have to be deleted one by one. Filter first, review what matched, then clean in batches at a natural pace.</p>
+      <div class="v2-browser-badges"><span>Add to Chrome</span><span>Add to Firefox</span></div>
+      <div class="v2-bulk-grid">
+        <span class="v2-bulk-link"><i>▤</i>Delete tweets in bulk <b>→</b></span>
+        <span class="v2-bulk-link"><i>♡</i>Delete likes in bulk <b>→</b></span>
+        <span class="v2-bulk-link"><i>↩</i>Mass unfollow <b>→</b></span>
+        <span class="v2-bulk-link"><i>♥</i>Bulk like <b>→</b></span>
+        <span class="v2-bulk-link"><i>⇄</i>Mass retweet <b>→</b></span>
+        <span class="v2-bulk-link"><i>＋</i>Bulk follow <b>→</b></span>
       </div>
     </div>
-  </details>
-
-  <details class="fold">
-    <summary>All search guides</summary>
-    <div class="fold-body">
-      <div class="guide-grid">
-        <a href="search-operators/">X search operators: the complete list</a>
-        <a href="search-by-date/">How to search tweets by date</a>
-        <a href="search-account-tweets/">Search a specific account's tweets</a>
-        <a href="search-by-engagement/">Find the most-liked posts</a>
-        <a href="search-by-location/">Search tweets by location</a>
-        <a href="brand-monitoring/">Brand monitoring on X</a>
-        <a href="competitor-research/">Competitor research</a>
-        <a href="find-questions/">Find questions people are asking</a>
-        <a href="journalist-verification/">For journalists &amp; fact-checkers</a>
-        <a href="job-hunting/">Find jobs on X</a>
-        <a href="advanced-search-vs-regular/">Advanced vs regular search</a>
-        <a href="search-by-domain/">Search posts linking a website</a>
-        <a href="search-images/">Search posts with images</a>
-        <a href="search-videos/">Search video posts</a>
-        <a href="real-estate-search/">For real estate agents</a>
-        <a href="crypto-search/">For crypto research</a>
-        <a href="tweetstorm-alternative/">TweetStorm.ai alternative</a>
+    <div class="v2-lav v2-feature-visual" aria-hidden="true">
+      <div class="v2-dots-panel">
+        <div class="v2-dots-head">SMART FILTERS</div>
+        <div class="v2-dot-grid">
+          <i class="o"></i><i class="g"></i><i class="g"></i><i class="p"></i><i class="g"></i><i class="o"></i><i class="g"></i><i class="p"></i>
+          <i class="g"></i><i class="p"></i><i class="g"></i><i class="g"></i><i class="o"></i><i class="g"></i><i class="g"></i><i class="p"></i>
+          <i class="p"></i><i class="g"></i><i class="o"></i><i class="g"></i><i class="g"></i><i class="p"></i><i class="g"></i><i class="o"></i>
+          <i class="g"></i><i class="g"></i><i class="p"></i><i class="o"></i><i class="g"></i><i class="g"></i><i class="p"></i><i class="g"></i>
+        </div>
+        <div class="v2-chips"><span class="v2-chip v2-chip-strong">Older than 1 year</span><span class="v2-chip">Min likes: 0</span><span class="v2-chip">With links</span></div>
+        <div class="v2-dots-foot"><span>32 matched</span><span class="v2-indigo-link">Review &amp; clean →</span></div>
       </div>
     </div>
-  </details>
+  </div>
 </section>
 
-<!-- 10. PRICING -->
-<section class="wrap" id="pricing">
-  <div class="sec-head">
-    <div class="kicker">PRICING</div>
-    <h2>Start free. Upgrade when the rest ships.</h2>
-    <p>The search builder is free for everyone, no account. The Pro plans are planned for AI writing, scheduling and cleanup — they are in development and can't be bought yet.</p>
+<!-- 7. ORGANIZE -->
+<section class="v2-section v2-organize" id="organize">
+  <div class="v2-wrap">
+    <div class="v2-sec-head">
+      <div class="v2-eyebrow">ORGANIZE</div>
+      <h2>Keep bookmarks and old posts findable</h2>
+    </div>
+    <div class="v2-org-grid">
+      <article class="v2-org-card">
+        <div class="v2-org-head"><h3>A real home for your bookmarks</h3><span class="v2-badge-soon">Coming soon</span></div>
+        <p>Save posts into collections, add notes and find them again weeks later instead of scrolling the feed.</p>
+        <div class="v2-lav v2-org-visual" aria-hidden="true">
+          <div class="v2-bm-card"><span class="v2-bm-mark">🔖</span><div><b>Design inspiration</b><span>12 posts · updated today</span></div><em>→</em></div>
+          <div class="v2-bm-card"><span class="v2-bm-mark">🔖</span><div><b>Research reads</b><span>28 posts · updated yesterday</span></div><em>→</em></div>
+          <div class="v2-bm-card"><span class="v2-bm-mark">🔖</span><div><b>Threads worth keeping</b><span>7 posts · updated Monday</span></div><em>→</em></div>
+          <div class="v2-bm-new">+ New collection</div>
+        </div>
+      </article>
+      <article class="v2-org-card">
+        <div class="v2-org-head"><h3>Search X like you mean it</h3><span class="v2-badge-live">LIVE</span></div>
+        <p>Turn 23 advanced search operators into a form you can fill in. This one works right now — no account needed.</p>
+        <div class="v2-lav v2-builder-lav">
+          <div class="card builder" id="builder">
+            <div class="bhead">
+              <h2>Advanced Tweet Search</h2>
+              <div class="bactions">
+                <button class="ghost" id="reset">Reset</button>
+                <button class="primary" id="search">Search on X</button>
+              </div>
+            </div>
+            <div class="grid" id="groups"><!-- groups injected by app.js --></div>
+            <div class="querybar">
+              <label for="query">Your search query</label>
+              <div class="querybox">
+                <div id="query" class="empty">Start adding filters — your query appears here.</div>
+                <button class="primary" id="copy">Copy</button>
+              </div>
+              <div class="counts" id="counts">0 operators</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
-  <div class="price-grid">
-    <article class="price-card">
-      <h3>Free</h3>
-      <div class="amount">$0<span>/forever</span></div>
-      <p class="tag">No card, no account</p>
-      <ul><li>Advanced search builder</li><li>All 23 search filters</li><li>Open results on X</li><li>Every search guide</li></ul>
-      <a class="btn btn-primary" href="#builder">Use it now</a>
-    </article>
-    <article class="price-card">
-      <h3>Professional</h3>
-      <div class="amount">$9<span>/month</span></div>
-      <p class="tag">For one serious account</p>
-      <ul><li>Everything in Free</li><li>AI tweet writing — coming soon</li><li>Schedule posts &amp; threads — coming soon</li><li>200 AI credits / month — coming soon</li></ul>
-      <a class="btn btn-secondary" href="pricing/">Coming soon</a>
-    </article>
-    <article class="price-card">
-      <h3>Agency</h3>
-      <div class="amount">$19<span>/month</span></div>
-      <p class="tag">For a small roster</p>
-      <ul><li>Everything in Professional</li><li>600 AI credits / month — coming soon</li><li>200 scheduled posts / month — coming soon</li><li>Bulk cleanup actions — coming soon</li></ul>
-      <a class="btn btn-secondary" href="pricing/">Coming soon</a>
-    </article>
-    <article class="price-card">
-      <h3>Elite</h3>
-      <div class="amount">$39<span>/month</span></div>
-      <p class="tag">For heavy operators</p>
-      <ul><li>Everything in Agency</li><li>1,500 AI credits / month — coming soon</li><li>500 scheduled posts / month — coming soon</li><li>Unlimited bulk cleanup — coming soon</li></ul>
-      <a class="btn btn-secondary" href="pricing/">Coming soon</a>
-    </article>
-  </div>
-  <p class="fineprint">These are planned prices, not a live checkout. <a href="pricing/">Full pricing details →</a></p>
 </section>
 
-<!-- 11. FAQ -->
-<section class="wrap" id="faq">
-  <div class="sec-head">
-    <div class="kicker">FAQ</div>
-    <h2>Good questions, straight answers.</h2>
+<!-- 8. FREE TOOLS -->
+<section class="v2-section v2-tools" id="free-tools">
+  <div class="v2-wrap">
+    <div class="v2-sec-head">
+      <div class="v2-eyebrow">FREE TOOLS</div>
+      <h2>Free tools, no account needed</h2>
+      <p>Quick utilities that run in your browser. No signup, no card, no waiting.</p>
+    </div>
+    <div class="v2-tool-grid">
+      <a class="v2-tool-card v2-wide" href="tools/#video-tool"><span class="v2-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="m10 9 5 3-5 3z"/></svg></span><h3>X video downloader</h3><p>Paste a public post link and pull its video straight from X.</p><span class="v2-tool-link">Open tool →</span></a>
+      <a class="v2-tool-card v2-wide" href="tools/#shot-tool"><span class="v2-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.4"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17 4.5-4 3.2 2.7L16 12l3 4"/></svg></span><h3>Tweet screenshots</h3><p>Style a clean, shareable image from text you supply.</p><span class="v2-tool-link">Open tool →</span></a>
+      <a class="v2-tool-card" href="tools/#hashtag-tool"><span class="v2-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/></svg></span><h3>Hashtag generator</h3><p>Turn a topic into a set of relevant hashtags.</p><span class="v2-tool-link">Open tool →</span></a>
+      <a class="v2-tool-card" href="tools/#bio-tool"><span class="v2-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M3 19c.3-2.8 2.3-4.4 5-4.4s4.7 1.6 5 4.4M14 8h7M14 12h5"/></svg></span><h3>Bio generator</h3><p>Get a ready-to-paste bio in a tone you choose.</p><span class="v2-tool-link">Open tool →</span></a>
+      <a class="v2-tool-card" href="tools/#handle-tool"><span class="v2-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 12c0 2.2 1.4 3.5 3 3.5 2 0 3.5-1.6 3.5-3.5S21 8.5 19 8.5c-1.6 0-3 1.3-3 3.5Zm-1.2 1.4C13 15 11.5 15.5 10 15.5 7 15.5 5 13.5 5 10.5S7 5.5 10 5.5c1.5 0 3 .5 3.8 2.1"/></svg></span><h3>Handle generator</h3><p>Username ideas to try. X checks availability at signup.</p><span class="v2-tool-link">Open tool →</span></a>
+    </div>
   </div>
-  <div class="faq-list">
-    <details><summary>Is the search builder really free?</summary><p>Yes. No account, no card, no trial timer. All 23 filters are available to everyone.</p></details>
-    <details><summary>Do the results show here?</summary><p>No. We build the query and open it on X, which holds the actual posts. This keeps the tool free and avoids scraping.</p></details>
-    <details><summary>Do I need to log in?</summary><p>Not for the builder or the free tools. X accounts are only needed to view the results X serves. Account login is a <a href="pricing/">coming soon</a> feature for the Pro plans.</p></details>
-    <details><summary>Are AI writing, scheduling, cleanup and bookmarks live?</summary><p>No. Those features — and the browser extension — are in development and labeled "Coming soon" throughout. See <a href="pricing/">pricing</a> for what is planned.</p></details>
-    <details><summary>Which tools work right now?</summary><p>The <a href="#builder">advanced search builder</a> and the five <a href="tools/">free tools</a> (video downloader, tweet screenshots, hashtag, bio and handle generators). Everything else on this page is coming soon.</p></details>
-    <details><summary>Why do some operators behave differently?</summary><p>X changes its search index over time. Date and engagement filters are best-effort on X's side; we write the correct syntax, X decides what it returns.</p></details>
-    <details><summary>Can I buy a Pro plan today?</summary><p>No. The paid tiers are shown on <a href="pricing/">pricing</a> as planned pricing. They become purchasable only when the features ship.</p></details>
+</section>
+
+<!-- 9. AUDIENCE -->
+<section class="v2-section v2-audience" id="audiences">
+  <div class="v2-wrap">
+    <div class="v2-sec-head">
+      <div class="v2-eyebrow">WHO IT'S FOR</div>
+      <h2>Made for the way you use X</h2>
+    </div>
+    <div class="v2-audience-grid">
+      <article class="v2-audience-card">
+        <div class="v2-audience-art" aria-hidden="true"><svg viewBox="0 0 80 56"><rect x="8" y="10" width="40" height="30" rx="5"/><path d="M18 46h20M48 18h22v22H48z"/><circle cx="59" cy="29" r="5"/></svg></div>
+        <h3>Creators</h3>
+        <p>Find the questions your audience is already asking with <a href="find-questions/">find questions people ask</a>, and see what landed for other people in your niche.</p>
+      </article>
+      <article class="v2-audience-card">
+        <div class="v2-audience-art" aria-hidden="true"><svg viewBox="0 0 80 56"><rect x="10" y="22" width="34" height="24" rx="4"/><path d="M17 22v-6h20v6M44 30h8l8-8v20l-8-8h-8"/><circle cx="27" cy="34" r="4"/></svg></div>
+        <h3>Brands</h3>
+        <p>Catch untagged mentions, separate complaints from praise, and watch a launch window with <a href="brand-monitoring/">brand monitoring on X</a>.</p>
+      </article>
+      <article class="v2-audience-card">
+        <div class="v2-audience-art" aria-hidden="true"><svg viewBox="0 0 80 56"><rect x="9" y="14" width="26" height="28" rx="4"/><rect x="43" y="14" width="26" height="28" rx="4"/><path d="M35 28h8M15 48h50"/><path d="M16 23h14M50 23h12M50 30h8"/></svg></div>
+        <h3>Agencies</h3>
+        <p>Research a client's competitors and the gaps they can own with <a href="competitor-research/">competitor research</a> — no paid dashboard needed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 10. HOW IT WORKS -->
+<section class="v2-section v2-how" id="how-it-works">
+  <div class="v2-wrap">
+    <div class="v2-sec-head">
+      <div class="v2-eyebrow">HOW IT WORKS</div>
+      <h2>How TweetQuery works with your account</h2>
+    </div>
+    <div class="v2-steps">
+      <div class="v2-step">
+        <div class="v2-step-art" aria-hidden="true"><svg viewBox="0 0 72 56"><rect x="10" y="8" width="52" height="40" rx="7"/><path d="M20 20h20M20 29h32M20 38h14"/></svg></div>
+        <span class="v2-step-num">1</span><h3>Create a free account</h3><p>One account for the whole toolkit. The free search builder needs none.</p>
+      </div>
+      <div class="v2-step">
+        <div class="v2-step-art" aria-hidden="true"><svg viewBox="0 0 72 56"><circle cx="20" cy="28" r="9"/><circle cx="52" cy="28" r="9"/><path d="M29 28h14"/><path d="m39 24 5 4-5 4"/></svg></div>
+        <span class="v2-step-num">2</span><h3>Connect what the job needs</h3><p>Link an X account only for features that publish or clean up.</p>
+      </div>
+      <div class="v2-step">
+        <div class="v2-step-art" aria-hidden="true"><svg viewBox="0 0 72 56"><rect x="12" y="12" width="48" height="32" rx="7"/><path d="m28 20 10 8-10 8M44 36h8"/></svg></div>
+        <span class="v2-step-num">3</span><h3>Run it</h3><p>Pick a tool, set the filters, and let it do the repetitive part.</p>
+      </div>
+    </div>
+    <p class="v2-how-note">Account creation and connections are coming soon. Today, the <a href="#builder">search builder</a> and <a href="tools/">free tools</a> work with no account at all.</p>
+  </div>
+  <div class="v2-promise-band">
+    <div class="v2-wrap v2-promises">
+      <div class="v2-promise"><span class="v2-promise-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><b>Never your password</b><span>We connect through official APIs, not your login.</span></div></div>
+      <div class="v2-promise"><span class="v2-promise-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div><b>Paced like a person</b><span>Bulk actions move at a sane, steady rate.</span></div></div>
+      <div class="v2-promise"><span class="v2-promise-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>Honest limits</b><span>You see what each plan can do before you pay.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. PRICING -->
+<section class="v2-section v2-pricing" id="pricing">
+  <a class="v2-pricing-link" href="pricing/">
+    <div class="v2-wrap">
+      <div class="v2-sec-head">
+        <div class="v2-eyebrow">PRICING</div>
+        <h2>Start free, upgrade when you need volume</h2>
+      </div>
+      <div class="v2-price-grid">
+        <div class="v2-price-card v2-featured">
+          <div class="v2-price-head"><h3>Free</h3><span class="v2-nocard">NO CARD REQUIRED</span></div>
+          <div class="v2-amount">$0<span>/forever</span></div>
+          <ul><li>Advanced search builder</li><li>All 23 search filters</li><li>Free browser tools</li><li>No account needed</li></ul>
+          <span class="v2-price-btn v2-price-btn-primary">Try it now →</span>
+        </div>
+        <div class="v2-price-card">
+          <div class="v2-price-head"><h3>Professional</h3></div>
+          <div class="v2-amount">$9<span>/month</span></div>
+          <ul><li>Everything in Free</li><li>AI tweet writing <em>soon</em></li><li>Scheduling <em>soon</em></li><li>1 X account <em>soon</em></li></ul>
+          <span class="v2-price-btn">Get Started Now</span>
+        </div>
+        <div class="v2-price-card">
+          <div class="v2-price-head"><h3>Agency</h3></div>
+          <div class="v2-amount">$19<span>/month</span></div>
+          <ul><li>Everything in Professional</li><li>More AI credits <em>soon</em></li><li>More scheduled posts <em>soon</em></li><li>5 X accounts <em>soon</em></li></ul>
+          <span class="v2-price-btn">Get Started Now</span>
+        </div>
+        <div class="v2-price-card">
+          <div class="v2-price-head"><h3>Elite</h3></div>
+          <div class="v2-amount">$39<span>/month</span></div>
+          <ul><li>Everything in Agency</li><li>Highest AI limits <em>soon</em></li><li>Unlimited scheduling <em>soon</em></li><li>Unlimited bulk cleanup <em>soon</em></li></ul>
+          <span class="v2-price-btn">Get Started Now</span>
+        </div>
+      </div>
+      <p class="v2-price-note">Hashtag, bio, and handle generations are free on every plan — the paid tiers are only for volume work like AI writing, scheduling and bulk cleanup. <span>See the full plan comparison →</span></p>
+    </div>
+  </a>
+</section>
+
+<!-- 12. EVERY TOOL -->
+<section class="v2-section v2-every" id="every-tool">
+  <div class="v2-wrap">
+    <div class="v2-sec-head">
+      <div class="v2-eyebrow">EVERY TOOL</div>
+      <h2>Explore more Twitter tools</h2>
+      <p>Some are live today. The rest are on the way — clearly marked so you always know what works.</p>
+    </div>
+    <div class="v2-every-grid">
+      <div class="v2-every-card">
+        <div class="v2-every-head"><span>GENERATORS</span><b>4</b></div>
+        <ul>
+          <li class="v2-soon">AI Tweet Generator <em>Coming soon</em></li>
+          <li><a href="tools/#hashtag-tool">AI Hashtag Generator <b>→</b></a></li>
+          <li><a href="tools/#handle-tool">AI Twitter Username Generator <b>→</b></a></li>
+          <li><a href="tools/#bio-tool">AI Twitter Bio Generator <b>→</b></a></li>
+        </ul>
+      </div>
+      <div class="v2-every-card">
+        <div class="v2-every-head"><span>SCHEDULER AND ORGANIZER</span><b>2</b></div>
+        <ul>
+          <li class="v2-soon">X Tweet Scheduler <em>Coming soon</em></li>
+          <li class="v2-soon">X Bookmark Manager <em>Coming soon</em></li>
+        </ul>
+      </div>
+      <div class="v2-every-card">
+        <div class="v2-every-head"><span>BULK ACTIONS</span><b>6</b></div>
+        <ul>
+          <li class="v2-soon">Mass Tweet Deletions <em>Coming soon</em></li>
+          <li class="v2-soon">Mass Unlikes <em>Coming soon</em></li>
+          <li class="v2-soon">Mass Unfollows <em>Coming soon</em></li>
+          <li class="v2-soon">Mass Likes <em>Coming soon</em></li>
+          <li class="v2-soon">Mass Retweets <em>Coming soon</em></li>
+          <li class="v2-soon">Mass Follows <em>Coming soon</em></li>
+        </ul>
+      </div>
+      <div class="v2-every-card">
+        <div class="v2-every-head"><span>FREE UTILITIES</span><b>3</b></div>
+        <ul>
+          <li><a href="#builder">Advanced Tweet Search <b>→</b></a></li>
+          <li><a href="tools/#video-tool">X Video Downloader <b>→</b></a></li>
+          <li><a href="tools/#shot-tool">X Post Screenshot <b>→</b></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. FAQ -->
+<section class="v2-section v2-faq" id="faq">
+  <div class="v2-wrap">
+    <div class="v2-sec-head">
+      <div class="v2-eyebrow">FAQ</div>
+      <h2>Good questions, straight answers.</h2>
+    </div>
+    <div class="v2-faq-list">
+      <details><summary>Is the search builder really free?</summary><p>Yes. No account, no card, no trial timer. All 23 filters are available to everyone.</p></details>
+      <details><summary>Do the results show here?</summary><p>No. We build the query and open it on X, which holds the actual posts. This keeps the tool free and avoids scraping.</p></details>
+      <details><summary>Do I need to log in?</summary><p>Not for the builder or the free tools. X accounts are only needed to view the results X serves. Account login is a <a href="pricing/">coming soon</a> feature for the Pro plans.</p></details>
+      <details><summary>Are AI writing, scheduling, cleanup and bookmarks live?</summary><p>No. Those features — and the browser extension — are in development and labeled "Coming soon" throughout. See <a href="pricing/">pricing</a> for what is planned.</p></details>
+      <details><summary>Which tools work right now?</summary><p>The <a href="#builder">advanced search builder</a> and the five <a href="tools/">free tools</a> (video downloader, tweet screenshots, hashtag, bio and handle generators). Everything else on this page is coming soon.</p></details>
+      <details><summary>Why do some operators behave differently?</summary><p>X changes its search index over time. Date and engagement filters are best-effort on X's side; we write the correct syntax, X decides what it returns.</p></details>
+      <details><summary>Can I buy a Pro plan today?</summary><p>No. The paid tiers are shown on <a href="pricing/">pricing</a> as planned pricing. They become purchasable only when the features ship.</p></details>
+    </div>
   </div>
 </section>
 
 </main>
 
-<!-- 12. FOOTER -->
+<!-- 14. FOOTER -->
 <footer id="footer">
-  <div class="wrap">
-    <div class="foot-top">
-      <div><a class="brand" href="./">Tweet<span>Query</span></a><p>A free advanced search builder for X.</p></div>
+  <div class="v2-wrap">
+    <div class="v2-foot-top">
+      <div><a class="v2-brand" href="./"><svg class="v2-swirl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M7.5 13.5c1.6 2.6 5.3 3.4 8.2 1.3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>TweetQuery</a><p>A free advanced search builder for X.</p></div>
       <nav aria-label="Footer navigation">
         <a href="#builder">Tweet Search</a>
         <a href="tools/">Free tools</a>
@@ -363,7 +492,7 @@
         <a href="#faq">FAQ</a>
       </nav>
     </div>
-    <div class="foot-bottom">
+    <div class="v2-foot-bottom">
       <div>© 2026 TweetQuery</div>
       <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
     </div>
