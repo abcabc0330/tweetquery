@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tweetquery.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://tweetquery.com</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://tweetquery.com/search-operators/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://tweetquery.com/search-by-date/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tweetquery.com/search-account-tweets/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tweetquery.com/search-by-engagement/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tweetquery.com/search-by-location/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tweetquery.com/brand-monitoring/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tweetquery.com/competitor-research/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tweetquery.com/find-questions/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tweetquery.com/journalist-verification/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tweetquery.com/job-hunting/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/advanced-search-vs-regular/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/tweetstorm-alternative/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

@@ -419,6 +419,104 @@ PAGES.append(dict(
 """
 ))
 
+
+# ---------- 10. X advanced search vs built-in ----------
+PAGES.append(dict(
+  slug="advanced-search-vs-regular",
+  title="X Advanced Search vs Regular Search: What's the Difference | TweetQuery",
+  desc="Is X (Twitter) advanced search still available? Where it hides after the rebrand, how it differs from the regular search bar, and what a search builder adds.",
+  h1="X Advanced Search vs Regular Search",
+  lede="After the rebrand a lot of people assumed advanced search was gone. It wasn't — it just moved. Here's the difference, where to find it, and when a builder is worth it.",
+  crumb="Advanced vs Regular Search",
+  toc=["Regular search","Advanced search","Where to find it on X","What a builder adds"],
+  body="""<p>X's search bar and its advanced search are different tools. Most people only ever touch the first one and never learn what the second can do.</p>
+
+<h2 id="regular">Regular search</h2>
+<p>Typing into the X search bar runs a ranked, keyword-style match. It's tuned for recency and engagement, applies some personalization, and quietly ignores most operators you type. Good for scrolling a topic. Bad for precision.</p>
+
+<h2 id="advanced">Advanced search</h2>
+<p>Advanced search lets you narrow by exact words, accounts, date range, engagement, language and media. It returns matches, not recommendations. That's what makes it useful for research, monitoring and verification.</p>
+
+<h2 id="where">Where to find it on X</h2>
+<p>It still exists. From the search results page, use the filters control near the search box to reach the advanced options, or go to <code>x.com/search-advanced</code> directly. It's easy to miss after the rebrand, which is why many people think it was removed.</p>
+
+<h2 id="builder">What a search builder adds</h2>
+<p>X's own advanced form works, but it's hidden and its operator coverage is thinner than what the search engine actually supports. A <a href="/">search builder</a> gives you:</p>
+<ul>
+<li>All <a href="/search-operators/">23 operators</a> in one place, not just the subset X exposes.</li>
+<li>Readable form fields instead of syntax you have to memorize.</li>
+<li>A live query you can read, edit and copy before you run it.</li>
+</ul>
+<p>Both are free. The builder just removes the part where you have to remember the syntax.</p>
+"""
+))
+
+# ---------- 11. tweetstorm alternative / comparison ----------
+PAGES.append(dict(
+  slug="tweetstorm-alternative",
+  title="Tweetstorm.ai Alternative: Free X Advanced Search Builder | TweetQuery",
+  desc="Looking for a tweetstorm.ai alternative for advanced search? Compare free X search builders — features, no-login, and what each does best.",
+  h1="Tweetstorm.ai Alternative for Advanced Search",
+  lede="Tweetstorm.ai is an X account-management suite — AI writing, scheduling, bulk cleanup — that also includes an advanced search builder. If search is all you need, here's how the free options compare.",
+  crumb="Tweetstorm Alternative",
+  toc=["What TweetStorm.ai is","Feature comparison","When to use which","Other builders"],
+  body="""<p>TweetStorm.ai describes itself on its own site as a set of Twitter automation and management tools: an AI tweet generator, a scheduler with a queue and calendar, six bulk cleanup actions via a browser extension, a bookmark manager, and an advanced search builder. It is a paid suite (free plan, then paid tiers) aimed at running a whole X account.</p>
+
+<h2 id="compare">Feature comparison</h2>
+<div class="tablewrap card"><table><thead><tr><th>Capability</th><th>TweetStorm.ai</th><th>TweetQuery</th></tr></thead><tbody>
+<tr><td>Advanced search builder</td><td>Yes — part of the suite</td><td>Yes — the whole focus</td></tr>
+<tr><td>Free, no account</td><td>Free plan requires signup</td><td>No account needed</td></tr>
+<tr><td>AI tweet writing</td><td>Yes</td><td>No</td></tr>
+<tr><td>Scheduling / queue</td><td>Yes</td><td>No</td></tr>
+<tr><td>Bulk delete / cleanup</td><td>Yes (browser extension)</td><td>No</td></tr>
+<tr><td>Account management</td><td>Yes</td><td>No</td></tr>
+<tr><td>Saved searches</td><td>On paid plans</td><td>Not yet</td></tr>
+</tbody></table></div>
+
+<h2 id="which">When to use which</h2>
+<ul>
+<li><strong>You want to run a whole X account</strong> — post with AI, schedule threads, bulk-clean old posts. That's TweetStorm's territory; it's a good fit.</li>
+<li><strong>You just want to search better</strong> — build a precise query, run it, move on, no signup. That's what <a href="/">TweetQuery</a> is for.</li>
+</ul>
+<p>They overlap on exactly one feature: the advanced search builder. Everything else in TweetStorm is account automation that TweetQuery deliberately does not do.</p>
+
+<h2 id="others">Other builders</h2>
+<p>X's own advanced search at <code>x.com/search-advanced</code> is the built-in option — see <a href="/advanced-search-vs-regular/">how it compares to regular search</a>. A handful of other third-party builders exist, but few are free, no-login, and current with the <code>x.com</code> rebrand.</p>
+"""
+))
+
+# ---------- 12. Search by location ----------
+PAGES.append(dict(
+  slug="search-by-location",
+  title="How to Search Tweets by Location (near: / within:) | TweetQuery",
+  desc="Search X (Twitter) for tweets near a place with the near: and within: operators. Radius examples, event coverage and local news workflows.",
+  h1="How to Search X by Location",
+  lede="Breaking news, local events, on-the-ground footage — location search narrows X to posts near a place. Here's how near: and within: work, and where they fall short.",
+  crumb="Search by Location",
+  toc=["The two location operators","Search near a city","Events & breaking news","Limitations"],
+  body="""<p>Location search is one of X's most under-documented features. It's great for local news and events — with some caveats.</p>
+
+<h2 id="ops">The two location operators</h2>
+<ul>
+<li><code>near:"San Francisco"</code> — posts geotagged or inferred to be near that place.</li>
+<li><code>within:15mi</code> — within a radius of the location. Pair with <code>near:</code>.</li>
+</ul>
+<p>You can use <code>km</code> instead of <code>mi</code> if you prefer metric.</p>
+
+<h2 id="city">Search near a city</h2>
+<pre><code>protest near:"London" within:25mi since:2026-06-01</code></pre>
+<p>Combine with a <a href="/search-by-date/">date range</a> and a media filter for on-the-ground footage:</p>
+<pre><code>near:"Tokyo" within:30mi filter:videos</code></pre>
+
+<h2 id="events">Events &amp; breaking news</h2>
+<p>For fast-moving local stories, stack location with <a href="/search-by-engagement/">engagement</a> to surface the posts with real reach:</p>
+<pre><code>near:"your city" within:50mi min_faves:100 -filter:replies</code></pre>
+
+<h2 id="limits">Limitations</h2>
+<p>Location search depends on geotags and X's inference, and <strong>most posts are not geotagged</strong>. That means it surfaces a subset of what is actually posted near a place — useful for finding footage, but never a complete record. Treat it as a lead generator, not a census. When the quoting gets fiddly, a <a href="/">search builder</a> with a location field and distance picker keeps it straight.</p>
+"""
+))
+
 def build():
     for p in PAGES:
         canon = f"{SITE}/{p['slug']}/"

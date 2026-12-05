@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Search Tweets by Location (near: / within:) | TweetQuery</title>
+<meta name="description" content="Search X (Twitter) for tweets near a place with the near: and within: operators. Radius examples, event coverage and local news workflows.">
+<link rel="canonical" href="https://tweetquery.com/search-by-location/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Search X by Location","description":"Search X (Twitter) for tweets near a place with the near: and within: operators. Radius examples, event coverage and local news workflows.","author":{"@type":"Organization","name":"TweetQuery"},"publisher":{"@type":"Organization","name":"TweetQuery"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#reference">Operators</a>
+      <a href="../#recipes">Recipes</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Search by Location</div>
+  <h1>How to Search X by Location</h1>
+  <p class="lede">Breaking news, local events, on-the-ground footage — location search narrows X to posts near a place. Here's how near: and within: work, and where they fall short.</p>
+  <div class="updated">Updated December 2026</div>
+  <nav class="toc"><b>On this page</b><ul><li><a href="#the-two-location-operators">The two location operators</a></li><li><a href="#search-near-a-city">Search near a city</a></li><li><a href="#events-and-breaking-news">Events & breaking news</a></li><li><a href="#limitations">Limitations</a></li></ul></nav>
+  <div class="body">
+<p>Location search is one of X's most under-documented features. It's great for local news and events — with some caveats.</p>
+
+<h2 id="ops">The two location operators</h2>
+<ul>
+<li><code>near:"San Francisco"</code> — posts geotagged or inferred to be near that place.</li>
+<li><code>within:15mi</code> — within a radius of the location. Pair with <code>near:</code>.</li>
+</ul>
+<p>You can use <code>km</code> instead of <code>mi</code> if you prefer metric.</p>
+
+<h2 id="city">Search near a city</h2>
+<pre><code>protest near:"London" within:25mi since:2026-06-01</code></pre>
+<p>Combine with a <a href="/search-by-date/">date range</a> and a media filter for on-the-ground footage:</p>
+<pre><code>near:"Tokyo" within:30mi filter:videos</code></pre>
+
+<h2 id="events">Events &amp; breaking news</h2>
+<p>For fast-moving local stories, stack location with <a href="/search-by-engagement/">engagement</a> to surface the posts with real reach:</p>
+<pre><code>near:"your city" within:50mi min_faves:100 -filter:replies</code></pre>
+
+<h2 id="limits">Limitations</h2>
+<p>Location search depends on geotags and X's inference, and <strong>most posts are not geotagged</strong>. That means it surfaces a subset of what is actually posted near a place — useful for finding footage, but never a complete record. Treat it as a lead generator, not a census. When the quoting gets fiddly, a <a href="/">search builder</a> with a location field and distance picker keeps it straight.</p>
+
+  </div>
+  <div class="cta">
+    <h3>Build this search without the syntax</h3>
+    <p>Fill in the filters and TweetQuery writes the X search query for you — free, no account.</p>
+    <a href="../#builder"><button class="primary">Open the search builder</button></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>
