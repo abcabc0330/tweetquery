@@ -2,7 +2,10 @@
 """Regenerate the homepage #guides grid and sitemap.xml from one canonical page list.
 Run after gen_pages.py. Keeps index.html links and sitemap in sync automatically."""
 
+import os
 import re
+import os
+os.chdir("/home/abc/tweetquery")
 
 SITE = "https://tweetquery.com"
 

@@ -1,0 +1,5 @@
+node_modules
+.wrangler
+.alma-snapshots
+_build
+*.md

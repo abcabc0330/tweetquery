@@ -1,1 +1,4 @@
-.alma-snapshots
+node_modules/
+.wrangler/
+*.log
+.alma-snapshots/

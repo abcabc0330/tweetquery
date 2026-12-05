@@ -6,7 +6,7 @@ Re-run after editing PAGES to regenerate all content pages."""
 import os, datetime
 
 SITE = "https://tweetquery.com"
-OUTDIR = os.path.dirname(os.path.abspath(os.path.join(__file__, "..")))  # site root
+OUTDIR = "/home/abc/tweetquery"  # site root
 UPDATED = "December 2026"
 
 HEAD = """<!DOCTYPE html>
