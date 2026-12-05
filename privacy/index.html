@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — TweetQuery</title>
+<meta name="description" content="Plain-language privacy policy for TweetQuery: no accounts, no analytics, no cookies. Most tools run in your browser; bookmarks stay in localStorage on your device.">
+<link rel="canonical" href="https://tweetquery.com/privacy/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy","url":"https://tweetquery.com/privacy/","description":"Plain-language privacy policy for TweetQuery: no accounts, no analytics, no cookies, browser-local tools and bookmarks.","isPartOf":{"@type":"WebSite","name":"TweetQuery","url":"https://tweetquery.com/"}}</script>
+<style>
+.legal h2{margin:30px 0 8px;font-size:22px;letter-spacing:-.02em}
+.legal p,.legal li{color:#c4ced9;font-size:15px;max-width:780px}
+.legal li{margin:6px 0}
+.legal .updated{color:var(--muted);font-size:13px;margin-bottom:22px}
+.legal .callout{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:22px 0;font-size:14.5px;color:#c4ced9;max-width:780px}
+.legal .callout b{color:var(--text)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../tools/">Tools</a>
+      <a href="../pricing/">Pricing</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page legal wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Privacy</div>
+  <h1>Privacy Policy</h1>
+  <p class="lede">Short version: there are no accounts, no analytics and no cookies here. Most tools never send what you type anywhere.</p>
+  <div class="updated">Last updated December 2026</div>
+
+  <h2>No accounts, no login</h2>
+  <p>TweetQuery's search builder, free tools and MCP endpoint work without creating an account or signing in. We do not ask for an email address, a password, or access to your X account. The Pro plans described on the <a href="../pricing/">pricing page</a> are still in development; there is no account system on this site today.</p>
+
+  <h2>Tools that run in your browser</h2>
+  <p>The hashtag, bio and handle generators, character counter, thread splitter, URL parser, font generator, tweet screenshot, bookmark manager, engagement calculator, fake tweet generator, quote maker, giveaway picker and card validator all run locally in your browser. Text you type into those tools is not uploaded to us.</p>
+
+  <h2>When your browser does contact our server</h2>
+  <p>The video downloader, image downloader and thread reader need to look up a public post. When you use one of them, your browser sends the post URL you pasted to our Worker at <code>tweetquery-video.workerabc.workers.dev</code>. The Worker fetches public data for that post from fxtwitter's public API, with X's public syndication endpoint as a fallback for video resolution, and returns the result to your browser. It does not ask for a login and no API key is involved.</p>
+  <p>The same applies to our MCP server at <code>/mcp</code>: your AI client sends the post URL you give it, and the server resolves that public post. Our application does not store those URLs or the returned content in a database, and we do not build a history of your activity from them. Private or login-gated posts are not accessible through these tools. Standard network infrastructure may keep routine request logs.</p>
+
+  <h2>Bookmarks stay on your device</h2>
+  <p>The bookmark manager saves links, tags and notes in your browser's <code>localStorage</code>. That data lives on your device and is not synced to us. Clearing your browser site data removes it. Nothing you save there is visible to other visitors.</p>
+
+  <h2>No analytics, no tracking, no cookies</h2>
+  <p>We do not run analytics scripts, advertising pixels or cross-site trackers, and this site does not set cookies. We also do not sell or share personal data because we do not collect account data in the first place.</p>
+
+  <div class="callout"><b>Contact:</b> This site does not have a contact form or support email yet. If you need to reach the project, use the repository or community channel where you found TweetQuery. We may update this page as the site grows; the date above will change with any update.</div>
+
+  <p>For the rules that come with using these free tools, see the <a href="../terms/">terms</a>.</p>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · <a href="./">Privacy</a> · <a href="../terms/">Terms</a> · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>

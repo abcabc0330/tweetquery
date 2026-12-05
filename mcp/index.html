@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TweetQuery MCP Server — X Tools for Claude, Cursor &amp; Codex | TweetQuery</title>
+<meta name="description" content="A free, no-login MCP server for X (Twitter): get_tweet, get_thread, count_chars, split_thread, get_video and get_images. One endpoint for Claude Code, Cursor, Claude Desktop and Codex.">
+<link rel="canonical" href="https://tweetquery.com/mcp/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"TweetQuery MCP Server","url":"https://tweetquery.com/mcp/","description":"A free MCP server for X (Twitter) with six tools: get_tweet, get_thread, count_chars, split_thread, get_video and get_images. No login or API key required.","isPartOf":{"@type":"WebSite","name":"TweetQuery","url":"https://tweetquery.com/"}}</script>
+<style>
+.mcp-doc .endpoint{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:22px 0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#9fd2ff;overflow-wrap:anywhere}
+.mcp-doc .setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:24px 0}
+.mcp-doc .setup section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;min-width:0}
+.mcp-doc .setup h3{margin:0 0 6px;font-size:16px}
+.mcp-doc .setup p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.mcp-doc pre{background:#080c11;border:1px solid var(--border);border-radius:8px;padding:12px;margin:0;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c4ced9;white-space:pre-wrap;overflow-wrap:anywhere}
+.mcp-doc h2{margin:34px 0 10px;font-size:24px;letter-spacing:-.02em}
+.mcp-doc .tool-list{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.mcp-doc .tool-list li{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.mcp-doc .tool-list code{color:#9fd2ff;font-size:14px}
+.mcp-doc .tool-list span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.mcp-doc .note{background:rgba(46,160,67,.08);border:1px solid var(--ok);border-radius:10px;padding:14px 16px;margin:24px 0;font-size:14.5px}
+.mcp-doc .note b{color:var(--ok)}
+.mcp-doc .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../tools/">Tools</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="./">MCP</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page mcp-doc wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / MCP server</div>
+  <h1>TweetQuery MCP server</h1>
+  <p class="lede">Give Claude Code, Cursor, Claude Desktop or Codex six X (Twitter) tools with one URL. No account, no API key, no signup — the endpoint is live and free to use.</p>
+
+  <p>This is a standard <b>MCP</b> (Model Context Protocol) server over Streamable HTTP with JSON-RPC 2.0. Add the endpoint below to any MCP client that supports HTTP servers and your assistant can read public posts, count characters and split threads without you pasting code into a chat.</p>
+
+  <div class="endpoint">https://tweetquery-video.workerabc.workers.dev/mcp</div>
+
+  <h2>One-command setup</h2>
+  <p>Pick your client. Each example uses the same endpoint; nothing else to install and no token to paste.</p>
+  <div class="setup">
+    <section>
+      <h3>Claude Code</h3>
+      <p>Run this in your terminal, then restart the session.</p>
+      <pre><code>claude mcp add tweetquery --transport http \
+  https://tweetquery-video.workerabc.workers.dev/mcp</code></pre>
+    </section>
+    <section>
+      <h3>Cursor</h3>
+      <p>Settings → MCP → Add new global MCP server.</p>
+      <pre><code>{
+  "mcpServers": {
+    "tweetquery": {
+      "url": "https://tweetquery-video.workerabc.workers.dev/mcp"
+    }
+  }
+}</code></pre>
+    </section>
+    <section>
+      <h3>Claude Desktop</h3>
+      <p>Add a remote MCP server with that URL. Clients that use a config file can add:</p>
+      <pre><code>{
+  "mcpServers": {
+    "tweetquery": {
+      "type": "http",
+      "url": "https://tweetquery-video.workerabc.workers.dev/mcp"
+    }
+  }
+}</code></pre>
+    </section>
+    <section>
+      <h3>Codex</h3>
+      <p>Add to <code>~/.codex/config.toml</code>:</p>
+      <pre><code>[mcp_servers.tweetquery]
+url = "https://tweetquery-video.workerabc.workers.dev/mcp"</code></pre>
+    </section>
+  </div>
+
+  <h2>Available tools</h2>
+  <ul class="tool-list">
+    <li><code>get_tweet(url)</code><span>Text, author and public engagement metrics for one public post.</span></li>
+    <li><code>get_thread(url)</code><span>Every tweet in a public thread; a single tweet when there is no thread.</span></li>
+    <li><code>count_chars(text)</code><span>X-weighted character count: URLs = 23, CJK and emoji = 2, otherwise 1.</span></li>
+    <li><code>split_thread(text, numbering?)</code><span>Splits text into chunks of at most 280 weighted characters, breaking at word boundaries. Optional 1/N numbering.</span></li>
+    <li><code>get_video(url)</code><span>Direct video URLs found on a public post, highest bitrate first.</span></li>
+    <li><code>get_images(url)</code><span>Original image URLs and alt text found on a public post.</span></li>
+  </ul>
+
+  <div class="note"><b>No login, no API key.</b> The server is public and free, just like the rest of TweetQuery. It only resolves public posts; private or login-gated posts cannot be fetched. Normal availability and usage limits still apply — see the <a href="../terms/">terms</a>.</div>
+
+  <div class="links">
+    <a href="../">← Back to the search builder</a>
+    <a href="../tools/">Browse all free tools →</a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>

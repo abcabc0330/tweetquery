@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://tweetquery.com/tools/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Free Twitter Tools","itemListElement":[{"@type":"ListItem","position":1,"name":"Hashtag generator"},{"@type":"ListItem","position":2,"name":"Bio generator"},{"@type":"ListItem","position":3,"name":"Handle generator"},{"@type":"ListItem","position":4,"name":"Tweet screenshot"},{"@type":"ListItem","position":5,"name":"Video downloader"},{"@type":"ListItem","position":6,"name":"Tweet splitter"},{"@type":"ListItem","position":7,"name":"Character counter"},{"@type":"ListItem","position":8,"name":"URL & ID parser"},{"@type":"ListItem","position":9,"name":"Font generator"},{"@type":"ListItem","position":10,"name":"Bookmark manager"},{"@type":"ListItem","position":11,"name":"Image downloader"},{"@type":"ListItem","position":12,"name":"Thread reader"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Free Twitter Tools","itemListElement":[{"@type":"ListItem","position":1,"name":"Hashtag generator"},{"@type":"ListItem","position":2,"name":"Bio generator"},{"@type":"ListItem","position":3,"name":"Handle generator"},{"@type":"ListItem","position":4,"name":"Tweet screenshot"},{"@type":"ListItem","position":5,"name":"Video downloader"},{"@type":"ListItem","position":6,"name":"Tweet splitter"},{"@type":"ListItem","position":7,"name":"Character counter"},{"@type":"ListItem","position":8,"name":"URL & ID parser"},{"@type":"ListItem","position":9,"name":"Font generator"},{"@type":"ListItem","position":10,"name":"Bookmark manager"},{"@type":"ListItem","position":11,"name":"Image downloader"},{"@type":"ListItem","position":12,"name":"Thread reader"},{"@type":"ListItem","position":13,"name":"Tweepcred calculator"},{"@type":"ListItem","position":14,"name":"Engagement rate calculator"},{"@type":"ListItem","position":15,"name":"Fake tweet generator"},{"@type":"ListItem","position":16,"name":"Quote maker"},{"@type":"ListItem","position":17,"name":"Giveaway picker"},{"@type":"ListItem","position":18,"name":"X card validator"}]}</script>
 <style>
 .tools{display:grid;grid-template-columns:1fr;gap:18px;margin:28px 0}
 .tool{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:22px}
@@ -60,6 +60,49 @@ select.tone{background:#0b1017;border:1px solid var(--border);color:var(--text);
 .bmrow input[type=text]{width:100%;font-size:13px;padding:7px 9px}
 .badge2{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 8px;font-size:11.5px;white-space:nowrap}
 .hint2{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+/* Additional local tools */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:12px}
+.grid2>div{min-width:0}
+.grid2 .fieldlabel{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.grid2 input{width:100%}
+.minilabel{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.scoreline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.scoreline b{font-size:26px;line-height:1.1;color:var(--accent)}
+.scorebar{height:12px;background:#080c11;border:1px solid var(--border);border-radius:99px;overflow:hidden;margin-top:8px}
+.scorebar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4212e,#ffd400,#00ba7c);transition:width .2s}
+.bands{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.bands span{flex:1 1 90px;min-width:0;text-align:center;border:1px solid var(--border);border-radius:6px;padding:5px 4px;font-size:11.5px;color:var(--muted)}
+.bands span.on{border-color:var(--accent);color:var(--text);background:var(--panel)}
+.rateGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:10px}
+.rate{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;min-width:0}
+.rate .lbl{font-size:12.5px;color:var(--muted)}
+.rate .val{font-size:24px;font-weight:700;margin-top:3px;overflow-wrap:anywhere}
+.tcard{background:#fff;color:#0f1419;border:1px solid #eff3f4;border-radius:16px;padding:16px;max-width:560px;width:100%;box-sizing:border-box;margin-top:12px;overflow-wrap:anywhere}
+.tcard .th{display:flex;align-items:center;gap:10px;min-width:0}
+.tcard .av{width:40px;height:40px;flex:none;border-radius:50%;background:#1d9bf0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.tcard .nm{font-weight:700;font-size:15px;display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap}
+.tcard .hd{color:#536471;font-size:14px;overflow-wrap:anywhere}
+.tcard .tx{font-size:17px;line-height:1.45;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tcard .st{display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid #eff3f4;padding-top:10px;color:#536471;font-size:13px}
+.tcard .st b{color:#0f1419}
+.tcard .wm{margin-top:10px;font-size:11px;color:#536471;border-top:1px solid #eff3f4;padding-top:8px}
+.vbadge{display:inline-flex;width:15px;height:15px;flex:none;border-radius:50%;background:#1d9bf0;color:#fff;align-items:center;justify-content:center;font-size:10px;line-height:1}
+.qout{margin-top:12px;max-width:560px}
+.qout img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+.winners{display:grid;gap:6px;margin-top:10px}
+.winner{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:14px;overflow-wrap:anywhere}
+.cardskel{display:flex;gap:12px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:12px;min-width:0}
+.cardskel .skimg{width:92px;height:92px;flex:none;border-radius:8px;background:linear-gradient(135deg,#1a2330,#111923);border:1px solid var(--border)}
+.cardskel .skbody{min-width:0;flex:1 1 auto}
+.cardskel .skdomain{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.cardskel .sktitle{font-size:15px;font-weight:700;margin-top:6px;overflow-wrap:anywhere}
+.cardskel .skdesc{font-size:13px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.checklist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+.checklist li{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:13px;overflow-wrap:anywhere}
+.checklist li.ok:before{content:'\2713 ';color:var(--ok);font-weight:700}
+.checklist li.warn:before{content:'! ';color:#ffd400;font-weight:700}
+.linkline{font-size:13px;overflow-wrap:anywhere}
+.linkline a{color:var(--accent);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -223,18 +266,114 @@ select.tone{background:#0b1017;border:1px solid var(--border);color:var(--text);
 
 
 
+    <div class="tool" id="tcred-tool">
+      <h3>Tweepcred calculator <span class="badge2">ESTIMATE</span></h3>
+      <p class="desc">A log-scaled reputation estimate from 0 to 100 based on a public formula. X has no official Tweepcred API &mdash; this is an estimate, not an official score.</p>
+      <div class="row">
+        <input type="number" id="tc-followers" min="0" step="1" placeholder="Followers">
+        <input type="number" id="tc-following" min="0" step="1" placeholder="Following">
+        <button class="primary" id="tc-go">Calculate</button>
+      </div>
+      <div class="out" id="tc-out">Enter follower and following counts to see the estimate.</div>
+      <div class="scorebar" id="tc-bar"><i></i></div>
+      <div class="bands" id="tc-bands"><span>Low &lt;40</span><span>Medium 40&ndash;70</span><span>High &gt;70</span></div>
+      <div class="btnrow"><button id="tc-copy">Copy result</button></div>
+    </div>
+
+    <div class="tool" id="engage-tool">
+      <h3>Engagement rate calculator</h3>
+      <p class="desc">Work out engagement against followers and, if you have it, views. All math happens locally &mdash; nothing is uploaded.</p>
+      <div class="grid2">
+        <div><span class="fieldlabel">Followers</span><input type="number" id="en-followers" min="0" step="1" placeholder="Followers"></div>
+        <div><span class="fieldlabel">Likes</span><input type="number" id="en-likes" min="0" step="1" placeholder="Likes"></div>
+        <div><span class="fieldlabel">Retweets</span><input type="number" id="en-retweets" min="0" step="1" placeholder="Retweets"></div>
+        <div><span class="fieldlabel">Replies</span><input type="number" id="en-replies" min="0" step="1" placeholder="Replies"></div>
+        <div><span class="fieldlabel">Views (optional)</span><input type="number" id="en-views" min="0" step="1" placeholder="Views"></div>
+      </div>
+      <div class="rateGrid">
+        <div class="rate"><div class="lbl">By followers</div><div class="val" id="en-followers-rate">&mdash;</div><div class="bar" id="en-bar-f"><i></i></div></div>
+        <div class="rate"><div class="lbl">By views</div><div class="val" id="en-views-rate">&mdash;</div><div class="bar" id="en-bar-v"><i></i></div></div>
+      </div>
+      <div class="out" id="en-out">Benchmark: under 1% low &middot; 1&ndash;3% average &middot; over 3% strong.</div>
+    </div>
+
+    <div class="tool" id="fake-tool">
+      <h3>Fake tweet generator</h3>
+      <p class="desc">Design a sample post card for mockups and demos. It is drawn entirely on your device and carries a visible watermark &mdash; it is not a real tweet.</p>
+      <div class="row">
+        <input type="text" id="fake-name" placeholder="Display name (e.g. Maya Chen)">
+        <input type="text" id="fake-handle" placeholder="Handle (e.g. mayabuilds)">
+        <input type="text" id="fake-initials" placeholder="Avatar initials" maxlength="3" style="flex:0 1 190px">
+      </div>
+      <textarea id="fake-text" rows="3" placeholder="Tweet text &hellip;" style="margin-top:10px"></textarea>
+      <div class="grid2">
+        <div><span class="fieldlabel">Views</span><input type="number" id="fake-views" min="0" step="1" value="12400"></div>
+        <div><span class="fieldlabel">Reposts</span><input type="number" id="fake-reposts" min="0" step="1" value="320"></div>
+        <div><span class="fieldlabel">Likes</span><input type="number" id="fake-likes" min="0" step="1" value="2100"></div>
+        <div><span class="fieldlabel">Bookmarks</span><input type="number" id="fake-bookmarks" min="0" step="1" value="180"></div>
+      </div>
+
+      <label class="chkline"><input type="checkbox" id="fake-verified"> Show verified badge</label>
+      <div class="btnrow">
+        <button class="primary" id="fake-go">Render card</button>
+        <button class="ghost" id="fake-dl" disabled>Download PNG</button>
+      </div>
+      <div id="fake-out"></div>
+    </div>
+
+    <div class="tool" id="quote-tool">
+      <h3>Quote maker</h3>
+      <p class="desc">Turn a line of text into a dark, shareable quote image. Rendered in your browser &mdash; no uploads, no calls to any service.</p>
+      <textarea id="quote-text" rows="3" maxlength="240" placeholder="Type the quote &hellip;"></textarea>
+      <div class="row" style="margin-top:10px">
+        <input type="text" id="quote-author" placeholder="Author (e.g. Maya Chen)">
+        <button class="primary" id="quote-go">Render quote</button>
+      </div>
+      <div class="btnrow">
+        <button class="ghost" id="quote-dl" disabled>Download PNG</button>
+        <button id="quote-copy" disabled>Copy image</button>
+      </div>
+      <div class="qout" id="quote-out"></div>
+    </div>
+
+    <div class="tool" id="giveaway-tool">
+      <h3>Giveaway picker</h3>
+      <p class="desc">Paste a list of usernames and draw winners with your browser's crypto random generator. Fair, instant and entirely local &mdash; nothing is sent anywhere.</p>
+      <textarea id="give-in" rows="5" placeholder="Paste usernames, one per line&#10;@maya&#10;@sam&#10;@jules"></textarea>
+      <div class="btnrow">
+        <span class="minilabel">Winners</span>
+        <input type="number" id="give-count" min="1" step="1" value="1" style="flex:0 1 110px">
+        <button class="primary" id="give-go">Pick winners</button>
+        <button id="give-again" disabled>Re-pick</button>
+        <button id="give-copy" disabled>Copy</button>
+      </div>
+      <div class="out" id="give-out">Random and local: your list never leaves this page. Results are generated fresh each time you pick.</div>
+    </div>
+
+    <div class="tool" id="card-tool">
+      <h3>X card validator</h3>
+      <p class="desc">Check a URL's format and see what X looks for when it builds a link card. This is a checklist, not a live scanner &mdash; no requests are made by this page.</p>
+      <div class="row">
+        <input type="text" id="card-url" placeholder="https://example.com/blog/post">
+        <button class="primary" id="card-go">Check URL</button>
+      </div>
+      <div class="out" id="card-out">Paste a URL to see the format checks.</div>
+      <div id="card-preview"></div>
+      <p class="hint2 linkline">For live validation, use <a href="https://cards-dev.twitter.com/validator" target="_blank" rel="noopener">X's official Card Validator &rarr;</a>. It fetches the page and shows the real rendered card; this tool only checks what you can check locally.</p>
+    </div>
+
   </div>
 
   <div class="body" style="max-width:780px">
     <h2>How these work</h2>
-    <p>Hashtag, bio, handle, splitter, counter, parser, font generator, bookmark manager and screenshot run entirely in your browser — nothing you type leaves your device, and bookmarks live only in your browser's localStorage. Video, image and thread tools use our server resolver for public posts only; private or login-gated posts cannot be fetched. For AI-written tweets that go deeper than templates, see our <a href="../pricing/">Pro plans</a> (in development).</p>
+    <p>Hashtag, bio, handle, splitter, counter, parser, font generator, bookmark manager, screenshot, Tweepcred calculator, engagement rate calculator, fake tweet generator, quote maker, giveaway picker and card validator all run entirely in your browser &mdash; nothing you type leaves your device, and bookmarks live only in your browser's localStorage. The Tweepcred number is an estimate from a public formula, the giveaway uses your browser's crypto random generator, and the card validator is a local checklist rather than a live scan. Video, image and thread tools use our server resolver for public posts only; private or login-gated posts cannot be fetched. For AI-written tweets that go deeper than templates, see our <a href="../pricing/">Pro plans</a> (in development).</p>
     <p>Looking to <em>find</em> tweets rather than write them? The <a href="../">advanced search builder</a> is the main event — free, all 23 filters.</p>
   </div>
 </section>
 </main>
 <footer>
   <div class="wrap">
-    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div>© 2026 TweetQuery · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · A free advanced search builder for X.</div>
     <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
   </div>
 </footer>
@@ -630,6 +769,48 @@ $('thread-go').onclick=async()=>{
   $('thread-out').innerHTML=d.tweets.map((t,i)=>`<div style="margin-bottom:12px"><b>${esc(t.author||d.handle)}</b> <span style="color:var(--muted)">${i+1}/${d.tweets.length}</span><div style="white-space:pre-wrap">${esc(t.text)}</div></div>`).join('')+(d.note?`<div class="hint2">${esc(d.note)}</div>`:'');
 };
 
+/* Additional local tools: calculators, image makers, giveaway, card checklist */
+let tcLast='',fakePng=null,quotePng=null,giveEntries=[],giveWinners=[];
+const numOrZero=(id)=>{const v=Number($(id).value);return Number.isFinite(v)&&v>=0?v:0;};
+function fmtNum(n){return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n);}
+function svgToPng(svg,W,H,done){const img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));img.onload=()=>{const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);x.drawImage(img,0,0,W,H);URL.revokeObjectURL(url);done(c.toDataURL('image/png'));};img.onerror=()=>{URL.revokeObjectURL(url);done(null);};img.src=url;}
+function savePng(u,n){if(u){const a=document.createElement('a');a.href=u;a.download=n;a.click();}}
+function calcTcred(){const a=$('tc-followers').value,b=$('tc-following').value,f=Number(a),g=Number(b);if(a===''||b===''||!Number.isFinite(f)||!Number.isFinite(g)||f<0||g<0){$('tc-out').textContent='Enter valid, non-negative follower and following counts.';$('tc-bar').firstElementChild.style.width='0';[...$('tc-bands').children].forEach(el=>el.classList.remove('on'));tcLast='';return;}const raw=Math.log10(Math.max(f,1))/Math.log10(Math.max(g,2)),score=Math.min(100,Math.max(0,raw*35)),idx=score<40?0:(score<=70?1:2);tcLast='Tweepcred (estimate): '+score.toFixed(1)+'/100 \u2014 '+['Low','Medium','High'][idx];$('tc-out').textContent=tcLast+'\nFollowers: '+f+' \u00b7 Following: '+g+' \u00b7 raw ratio: '+raw.toFixed(3);$('tc-bar').firstElementChild.style.width=score+'%';[...$('tc-bands').children].forEach((el,i)=>el.classList.toggle('on',i===idx));}
+$('tc-go').onclick=calcTcred;['tc-followers','tc-following'].forEach(id=>$(id).addEventListener('input',calcTcred));$('tc-copy').onclick=()=>copy(tcLast||'Enter counts to calculate a Tweepcred estimate.',$('tc-copy'));
+function calcEngage(){const f=numOrZero('en-followers'),l=numOrZero('en-likes'),rt=numOrZero('en-retweets'),rp=numOrZero('en-replies'),v=numOrZero('en-views'),t=l+rt+rp;if(!f){$('en-followers-rate').textContent='\u2014';$('en-views-rate').textContent='\u2014';$('en-out').textContent='Enter a follower count above zero. Benchmark: under 1% low \u00b7 1-3% average \u00b7 over 3% strong.';$('en-bar-f').firstElementChild.style.width='0';$('en-bar-v').firstElementChild.style.width='0';return;}const byF=t/f*100,byV=v>0?t/v*100:null,bench=byF<1?'Low (<1%)':(byF<=3?'Average (1-3%)':'Strong (>3%)');$('en-followers-rate').textContent=byF.toFixed(2)+'%';$('en-views-rate').textContent=byV===null?'Add views':byV.toFixed(2)+'%';$('en-bar-f').firstElementChild.style.width=Math.min(100,byF/5*100)+'%';$('en-bar-v').firstElementChild.style.width=(byV===null?0:Math.min(100,byV/5*100))+'%';$('en-out').textContent=t+' engagements / '+f+' followers = '+byF.toFixed(2)+'% \u00b7 '+bench+'.'+(byV!==null?' '+t+' / '+v+' views = '+byV.toFixed(2)+'%.':' Add views for a views-based rate.');}
+['en-followers','en-likes','en-retweets','en-replies','en-views'].forEach(id=>$(id).addEventListener('input',calcEngage));calcEngage();
+function fakeCardMarkup(text,name,handle,initials,verified,views,reposts,likes,bookmarks){const vb=verified?'<span class="vbadge" style="display:inline-flex;width:15px;height:15px;flex:none;border-radius:50%;background:#1d9bf0;color:#fff;align-items:center;justify-content:center;font-size:10px;line-height:1">&#10003;</span>':'';const st=[['Views',views],['Reposts',reposts],['Likes',likes],['Bookmarks',bookmarks]].map(p=>'<span><b style="color:#0f1419">'+fmtNum(p[1])+'</b> '+p[0]+'</span>').join('');return '<div xmlns="http://www.w3.org/1999/xhtml" class="tcard" style="box-sizing:border-box;width:100%;max-width:560px;background:#fff;color:#0f1419;border:1px solid #eff3f4;border-radius:16px;padding:16px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;overflow-wrap:anywhere"><div style="display:flex;align-items:center;gap:10px;min-width:0"><div class="av" style="width:40px;height:40px;flex:none;border-radius:50%;background:#1d9bf0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px">'+esc(initials)+'</div><div style="min-width:0"><div style="font-weight:700;font-size:15px;display:flex;align-items:center;gap:4px;flex-wrap:wrap">'+esc(name)+' '+vb+'</div><div style="color:#536471;font-size:14px;overflow-wrap:anywhere">@'+esc(handle)+'</div></div></div><div style="font-size:17px;line-height:1.45;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere">'+esc(text)+'</div><div style="display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid #eff3f4;padding-top:10px;color:#536471;font-size:13px">'+st+'</div><div style="margin-top:10px;font-size:11px;color:#536471;border-top:1px solid #eff3f4;padding-top:8px">Made with TweetQuery &#8212; not a real tweet</div></div>';}
+function fakeCardSvg(text,name,handle,initials,verified,v,rt,lk,bm){
+  const lines=wrap(text,46),W=600,H=Math.max(280,235+lines.length*29);
+  const body=lines.map((ln,i)=>'<text x="88" y="'+(152+i*29)+'" font-family="Arial,sans-serif" font-size="19" fill="#0f1419">'+esc(ln)+'</text>').join('');
+  const vf=verified?'<g><circle cx="106" cy="70" r="8" fill="#1d9bf0"/><text x="106" y="74" text-anchor="middle" font-family="Arial" font-size="10" fill="#fff">✓</text></g>':'';
+  return {W,H,svg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'">'+
+    '<rect width="'+W+'" height="'+H+'" rx="16" fill="#ffffff"/>'+
+    '<circle cx="52" cy="62" r="24" fill="#1d9bf0"/>'+
+    '<text x="52" y="69" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#fff">'+esc(initials)+'</text>'+
+    '<text x="88" y="60" font-family="Arial" font-size="17" font-weight="700" fill="#0f1419">'+esc(name)+'</text>'+vf+
+    '<text x="88" y="82" font-family="Arial" font-size="15" fill="#536471">@'+esc(handle)+' · Now</text>'+
+    body+
+    '<line x1="88" y1="'+(H-56)+'" x2="'+(W-40)+'" y2="'+(H-56)+'" stroke="#eff3f4"/>'+
+    '<text x="88" y="'+(H-30)+'" font-family="Arial" font-size="14" fill="#536471">'+esc(fmtNum(v))+' views   '+esc(fmtNum(rt))+' reposts   '+esc(fmtNum(lk))+' likes   '+esc(fmtNum(bm))+' bookmarks</text>'+
+    '<text x="'+(W-24)+'" y="22" text-anchor="end" font-family="Arial" font-size="11" fill="#94a3b8">Made with TweetQuery · not a real tweet</text>'+
+    '</svg>'};
+}
+function renderFake(){
+  const name=$('fake-name').value.trim()||'Anonymous',handle=($('fake-handle').value.trim()||'user').replace(/^@/,''),initials=($('fake-initials').value.trim()||name.split(/\s+/).map(w=>w[0]).join('').slice(0,2)).toUpperCase().slice(0,3),text=$('fake-text').value.trim();
+  if(!text){$('fake-out').innerHTML='<p class="hint2">Enter some tweet text first.</p>';$('fake-dl').disabled=true;fakePng=null;return;}
+  const v=numOrZero('fake-views'),rt=numOrZero('fake-reposts'),lk=numOrZero('fake-likes'),bm=numOrZero('fake-bookmarks');
+  const {W,H,svg}=fakeCardSvg(text,name,handle,initials,$('fake-verified').checked,v,rt,lk,bm);
+  svgToPng(svg,W,H,d=>{fakePng=d;$('fake-dl').disabled=!d;$('fake-out').innerHTML=d?'<img src="'+d+'" alt="Sample post preview" style="max-width:100%;border-radius:12px;border:1px solid var(--border)">':'<p class="hint2">Could not render the image in this browser.</p>';});
+}
+$('fake-go').onclick=renderFake;$('fake-dl').onclick=()=>savePng(fakePng,'tweetquery-sample-post.png');
+function renderQuote(){const text=$('quote-text').value.trim(),author=$('quote-author').value.trim()||'Anonymous';if(!text){$('quote-out').innerHTML='<p class="hint2">Type a quote first.</p>';$('quote-dl').disabled=true;$('quote-copy').disabled=true;quotePng=null;return;}const lines=wrap(text,30),W=680,H=Math.max(340,260+lines.length*50),body=lines.map((ln,i)=>'<text x="72" y="'+(210+i*50)+'" font-family="Georgia,Times New Roman,serif" font-size="36" fill="#ffffff">'+esc(ln)+'</text>').join(''),svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101a2b"/><stop offset="55%" stop-color="#1d2b4a"/><stop offset="100%" stop-color="#0b1220"/></linearGradient></defs><rect width="'+W+'" height="'+H+'" rx="20" fill="url(#g)"/><text x="72" y="115" font-family="Georgia,serif" font-size="74" fill="#1d9bf0" opacity="0.85">&#8220;</text>'+body+'<text x="72" y="'+(H-70)+'" font-family="Arial,sans-serif" font-size="18" fill="#9fd2ff">&#8212; '+esc(author)+'</text><text x="'+(W-72)+'" y="'+(H-28)+'" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#66788f">Made with TweetQuery</text></svg>';$('quote-out').innerHTML='<p class="hint2" style="margin-top:0">Rendering preview...</p>';svgToPng(svg,W,H,d=>{quotePng=d;$('quote-dl').disabled=!d;$('quote-copy').disabled=!d;$('quote-out').innerHTML=d?'<img src="'+d+'" alt="Quote preview">':'<p class="hint2">Could not render the image in this browser.</p>';});}
+$('quote-go').onclick=renderQuote;$('quote-dl').onclick=()=>savePng(quotePng,'tweetquery-quote.png');$('quote-copy').onclick=async()=>{if(!quotePng)return;try{if(!navigator.clipboard||!window.ClipboardItem)throw new Error('unsupported');const blob=await (await fetch(quotePng)).blob();await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);const b=$('quote-copy'),old=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=old,900);}catch(e){copy('Image copy is blocked here - use Download PNG instead.',$('quote-copy'));}};
+function fairShuffle(arr){const a=arr.slice(),max=4294967296;for(let i=a.length-1;i>0;i--){const limit=max-(max%(i+1));let r;do{r=crypto.getRandomValues(new Uint32Array(1))[0];}while(r>=limit);const j=r%(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pickWinners(){const raw=$('give-in').value.split('\n').map(s=>s.trim()).filter(Boolean);if(raw.length){giveEntries=[];const seen=new Set();raw.forEach(n=>{const c=n.replace(/^@/,''),k=c.toLowerCase();if(k&&!seen.has(k)){seen.add(k);giveEntries.push(c);}});}if(!giveEntries.length){$('give-out').textContent='Add at least one username, one per line.';$('give-again').disabled=true;$('give-copy').disabled=true;giveWinners=[];return;}let k=Math.floor(Number($('give-count').value));if(!Number.isFinite(k)||k<1)k=1;k=Math.min(k,giveEntries.length);$('give-count').value=k;giveWinners=fairShuffle(giveEntries).slice(0,k);$('give-out').innerHTML='<div class="hint2" style="margin-top:0">'+k+' winner'+(k===1?'':'s')+' from '+giveEntries.length+' unique entries &#183; random local draw via crypto.getRandomValues.</div><div class="winners">'+giveWinners.map((w,i)=>'<div class="winner"><b>'+(i+1)+'.</b> @'+esc(w)+'</div>').join('')+'</div>';$('give-again').disabled=false;$('give-copy').disabled=false;}
+$('give-go').onclick=pickWinners;$('give-again').onclick=pickWinners;$('give-copy').onclick=()=>copy(giveWinners.map(w=>'@'+w).join('\n'),$('give-copy'));
+function checkCard(){const raw=$('card-url').value.trim(),out=$('card-out'),prev=$('card-preview');if(!raw){out.textContent='Paste a URL to see the format checks.';prev.innerHTML='';return;}let u;try{u=new URL(raw);}catch(e){out.textContent='That is not a valid absolute URL. Try https://example.com/blog/post';prev.innerHTML='';return;}const https=u.protocol==='https:',abs=u.pathname.startsWith('/'),hasPath=u.pathname.length>1,checks=['ok | Absolute URL with a scheme and host - '+esc(u.hostname),(https?'ok':'warn')+' | HTTPS - '+(https?'yes':'no; X generally needs an https URL'),'warn | No redirects - cannot be checked locally; confirm the final URL at X validator',(abs?'ok':'warn')+' | Absolute path - '+esc(u.pathname.slice(0,80)||'/')+(hasPath?'':' (root path; add a path for a specific card)')];out.innerHTML='<b>URL format checks</b>'+checks.map(c=>'<span class="hint2" style="display:block;margin:4px 0">'+c+'</span>').join('');prev.innerHTML='<div class="cardskel"><div class="skimg"></div><div class="skbody"><div class="skdomain">'+esc(u.hostname)+'</div><div class="sktitle">og:title appears here</div><div class="skdesc">og:description appears here</div></div></div><ul class="checklist"><li class="ok">og:title - a clear, unique title</li><li class="ok">og:description - a short summary</li><li class="ok">og:image - at least 1200x630, absolute https URL</li><li class="ok">twitter:card = summary_large_image</li><li class="warn">Live validation happens at X official validator, not here</li></ul>';}
+$('card-go').onclick=checkCard;$('card-url').addEventListener('keydown',e=>{if(e.key==='Enter')checkCard();});
 updateCounter();
 renderFonts();
 renderBookmarks();
