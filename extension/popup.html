@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TweetQuery Bulk Actions</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">TQ</span>
+      <span class="brand-text"><strong>TweetQuery</strong><small>Bulk Actions</small></span>
+    </div>
+    <span class="badge">100% local</span>
+  </header>
+
+  <main class="body">
+    <section class="card warn" role="note">
+      <strong>Use at your own risk.</strong> Automated bulk actions may violate X's Terms and could limit your account.
+    </section>
+
+    <section class="card">
+      <h2>Before you start</h2>
+      <ol class="steps">
+        <li>Open <strong>x.com</strong> in a tab and stay logged in. Keep that tab open while a run is in progress.</li>
+        <li>Request your X data export: <strong>Settings → Your account → Download an archive of your data</strong>.</li>
+        <li>Load the export files here. Files stay in this popup's memory; nothing is uploaded.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Load export files</h2>
+      <p class="hint">Select the <code>.js</code> files from the unzipped archive.</p>
+      <div class="file-row">
+        <label for="file-tweetHeaders">tweet-headers.js</label>
+        <input type="file" id="file-tweetHeaders" data-file="tweetHeaders" accept=".js,text/javascript,application/javascript">
+        <small class="status" id="status-tweetHeaders">Not loaded</small>
+      </div>
+      <div class="file-row">
+        <label for="file-tweets">tweets.js</label>
+        <input type="file" id="file-tweets" data-file="tweets" accept=".js,text/javascript,application/javascript">
+        <small class="status" id="status-tweets">Not loaded</small>
+      </div>
+      <div class="file-row">
+        <label for="file-like">like.js</label>
+        <input type="file" id="file-like" data-file="like" accept=".js,text/javascript,application/javascript">
+        <small class="status" id="status-like">Not loaded</small>
+      </div>
+      <div class="file-row">
+        <label for="file-following">following.js</label>
+        <input type="file" id="file-following" data-file="following" accept=".js,text/javascript,application/javascript">
+        <small class="status" id="status-following">Not loaded</small>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Choose actions</h2>
+      <p class="hint">Each row shows how many IDs were found in your loaded files.</p>
+      <div id="actions" class="actions"></div>
+      <button id="runSelected" class="primary full" type="button" disabled>Run selected</button>
+    </section>
+
+    <section class="card">
+      <h2>Settings</h2>
+      <div class="settings-row">
+        <label for="rpm">Items per minute: <output id="rpmValue" for="rpm">10</output></label>
+        <input type="range" id="rpm" min="1" max="60" value="10">
+        <small class="hint">A random ±30% delay is added between items.</small>
+      </div>
+      <label class="chk" for="dryRun">
+        <input type="checkbox" id="dryRun" checked>
+        <span><strong>Dry run / preview</strong> — show what would happen, change nothing</span>
+      </label>
+      <div class="settings-row">
+        <label for="maxItems">Max items in this run</label>
+        <input type="number" id="maxItems" min="1" max="1000" step="1" value="100">
+        <small class="hint">Defaults to 100. Higher limits increase your account risk.</small>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Live progress</h2>
+      <div class="stats">
+        <div class="stat"><b id="statProcessed">0</b><span>Processed</span></div>
+        <div class="stat"><b id="statTotal">0</b><span>Total</span></div>
+        <div class="stat"><b id="statSkipped">0</b><span>Skipped</span></div>
+        <div class="stat"><b id="statErrors">0</b><span>Errors</span></div>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Run progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+        <div id="progressBar"></div>
+      </div>
+      <div id="log" class="log" aria-live="polite"></div>
+      <div class="progress-actions">
+        <button id="stopBtn" type="button" disabled>Stop</button>
+        <small id="endpointStatus" class="status">Checking x.com…</small>
+      </div>
+    </section>
+
+    <p class="privacy">Runs in your browser. We never see your password or your data.</p>
+  </main>
+
+  <footer>
+    TweetQuery is not affiliated with or endorsed by X Corp. “X” and “Twitter” are trademarks of X Corp.
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

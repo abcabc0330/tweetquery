@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "TweetQuery Bulk Actions",
+  "version": "1.0.0",
+  "description": "Local bulk actions for your own logged-in X session. Dry run is on by default. Not affiliated with X Corp.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TweetQuery Bulk Actions"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
