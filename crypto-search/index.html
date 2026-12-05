@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twitter Advanced Search for Crypto (Crypto Twitter Research) | TweetQuery</title>
+<meta name="description" content="Crypto Twitter research recipes for X: token sentiment, dev updates, rug-pull warnings and on-chain chatter with advanced search operators.">
+<link rel="canonical" href="https://tweetquery.com/crypto-search/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"X Advanced Search for Crypto","description":"Crypto Twitter research recipes for X: token sentiment, dev updates, rug-pull warnings and on-chain chatter with advanced search operators.","author":{"@type":"Organization","name":"TweetQuery"},"publisher":{"@type":"Organization","name":"TweetQuery"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#reference">Operators</a>
+      <a href="../#recipes">Recipes</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Crypto</div>
+  <h1>X Advanced Search for Crypto</h1>
+  <p class="lede">Crypto Twitter is where tokens get researched, shilled and called out in real time. Advanced search cuts the noise and surfaces what's actually moving.</p>
+  <div class="updated">Updated December 2026</div>
+  <nav class="toc"><b>On this page</b><ul><li><a href="#token-research">Token research</a></li><li><a href="#sentiment-and-momentum">Sentiment & momentum</a></li><li><a href="#dev-and-ecosystem-updates">Dev & ecosystem updates</a></li><li><a href="#avoiding-the-shills">Avoiding the shills</a></li></ul></nav>
+  <div class="body">
+<p>"Crypto Twitter" is a searched concept for a reason — it moves markets and narratives. The problem is noise. Operators help you find signal.</p>
+
+<h2 id="token">Token research</h2>
+<pre><code>("$TOKEN" OR "tokenname") min_faves:100 -filter:replies</code></pre>
+<p>The engagement floor skips the bot spam and surfaces what real accounts are saying. Combining the ticker and the name catches both styles.</p>
+
+<h2 id="sentiment">Sentiment &amp; momentum</h2>
+<pre><code>("$TOKEN") (bullish OR bearish OR "taking profits" OR "backed up the truck") since:2026-06-01</code></pre>
+<p>Pair with a <a href="/search-by-date/">date window</a> to see how a narrative shifted around a move or an announcement.</p>
+
+<h2 id="dev">Dev &amp; ecosystem updates</h2>
+<pre><code>from:projecthandle filter:verified -filter:replies</code></pre>
+<p>Filter to the project's own account, verified, original posts — the actual announcements, not the reply-guys. Add <a href="/search-by-domain/">url:</a> to catch posts linking their docs or blog.</p>
+
+<h2 id="shills">Avoiding the shills</h2>
+<p>Crypto search is polluted by paid promotion. Three filters help:</p>
+<ul>
+<li><code>-filter:retweets</code> — drop the coordinated reshare waves.</li>
+<li><code>filter:verified</code> — lean toward accounts with some accountability.</li>
+<li><code>min_faves:200</code> — organic reach is harder to fake at volume.</li>
+</ul>
+<p>Nothing here is financial advice — it's search technique. A <a href="/">search builder</a> lets you swap the ticker and re-run the same filter set across tokens.</p>
+
+  </div>
+  <div class="cta">
+    <h3>Build this search without the syntax</h3>
+    <p>Fill in the filters and TweetQuery writes the X search query for you — free, no account.</p>
+    <a href="../#builder"><button class="primary">Open the search builder</button></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>

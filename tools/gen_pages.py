@@ -517,6 +517,178 @@ PAGES.append(dict(
 """
 ))
 
+
+# ---------- 13. url: domain search ----------
+PAGES.append(dict(
+  slug="search-by-domain",
+  title="How to Search Tweets Linking a Website (url: operator) | TweetQuery",
+  desc="Find every X (Twitter) post linking to a specific website with the url: operator — track who's sharing your site, press coverage and citations.",
+  h1="How to Search X for Posts Linking a Website",
+  lede="The url: operator is the most under-documented useful search on X. It shows every post linking a domain — who's sharing your site, where a press release is circulating, who's citing a source.",
+  crumb="Search by Domain",
+  toc=["The url: operator","Track your own site","Monitor a competitor","Press & citations","Gotchas"],
+  body="""<p>If you've ever wanted to know <em>who on X is linking to a website</em>, <code>url:</code> is the operator. Almost no mainstream guide explains it well, and it's one of the most useful for marketers, PRs and researchers.</p>
+
+<h2 id="op">The url: operator</h2>
+<pre><code>url:example.com</code></pre>
+<p>Returns posts containing a link to that domain. You don't need the <code>https://</code> or <code>www.</code> — just the domain.</p>
+
+<h2 id="own">Track your own site</h2>
+<p>See who's sharing your content and what they say about it. Combine with an engagement floor to surface the shares with real reach:</p>
+<pre><code>url:yourblog.com min_faves:50</code></pre>
+<p>Add <code>-from:yourhandle</code> to drop your own promotional posts and see only what <em>others</em> share.</p>
+
+<h2 id="competitor">Monitor a competitor</h2>
+<pre><code>url:competitor.com -from:competitor</code></pre>
+<p>Who's linking to them — customers, reviewers, press. This is competitive intel you'd normally need a paid tool for. See also <a href="/competitor-research/">competitor research on X</a>.</p>
+
+<h2 id="press">Press &amp; citations</h2>
+<p>Released something to the press? Track where the domain is being shared as it spreads:</p>
+<pre><code>url:news.yourdomain.com since:2026-06-01 -filter:retweets</code></pre>
+<p>Excluding reposts shows the people who <em>authored</em> a share, not just the echo.</p>
+
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li><code>url:</code> matches the visible link, so shortened or rewrapped URLs may not match the way you expect.</li>
+<li>It won't catch posts that mention your site in text without actually linking it — pair it with a brand-name search for full coverage (<a href="/brand-monitoring/">brand monitoring</a>).</li>
+<li>It's exact on the domain, so <code>url:blog.example.com</code> and <code>url:example.com</code> are different searches.</li>
+</ul>
+<p>A <a href="/">search builder</a> with a domain field keeps the syntax clean while you test variations.</p>
+"""
+))
+
+# ---------- 14. filter:images ----------
+PAGES.append(dict(
+  slug="search-images",
+  title="How to Search Tweets with Images Only (filter:images) | TweetQuery",
+  desc="Find X (Twitter) posts with images using filter:images — source photos from an event, pull visual references, or track memes with search operators.",
+  h1="How to Search X for Posts with Images",
+  lede="Want photos, not commentary? filter:images narrows X to posts that carry a picture — useful for sourcing event photos, visual references and tracking how an image spreads.",
+  crumb="Search Images",
+  toc=["The filter:images operator","Source event photos","Pull visual references","Track an image spreading"],
+  body="""<p>X is full of people talking <em>about</em> a photo without posting it. <code>filter:images</code> cuts through that and returns only posts that actually carry an image.</p>
+
+<h2 id="op">The filter:images operator</h2>
+<pre><code>yourtopic filter:images</code></pre>
+<p>Pair it with the usual filters to cut noise. Excluding replies keeps original photo posts:</p>
+<pre><code>yourtopic filter:images -filter:replies</code></pre>
+
+<h2 id="event">Source photos from an event</h2>
+<p>For breaking news or a local event, combine images with <a href="/search-by-location/">location</a> and a <a href="/search-by-date/">date window</a>:</p>
+<pre><code>filter:images near:"city name" within:25mi since:2026-06-01</code></pre>
+<p>You get on-the-ground photos instead of people reacting to them. Journalists and fact-checkers use this exact pattern — see <a href="/journalist-verification/">verification workflows</a>.</p>
+
+<h2 id="references">Pull visual references</h2>
+<p>Designers and mood-board builders use it to harvest real-world imagery:</p>
+<pre><code>filter:images "interior design" min_faves:200</code></pre>
+<p>The engagement floor surfaces the photos that actually resonated, not the long tail.</p>
+
+<h2 id="spread">Track an image spreading</h2>
+<pre><code>filter:images "event name" -filter:retweets min_faves:100</code></pre>
+<p>Excluding reposts shows the original photo posts, so you can see where an image first appeared and how it traveled. Add an engagement floor to jump to the versions with reach.</p>
+<p>A <a href="/">search builder</a> has a media picker, so you can select images, video or GIFs without remembering which filter does which.</p>
+"""
+))
+
+# ---------- 15. filter:videos ----------
+PAGES.append(dict(
+  slug="search-videos",
+  title="How to Search Tweets with Videos (filter:videos) | TweetQuery",
+  desc="Find X (Twitter) posts with video using filter:videos — locate clips of an event, a speech, or a moment with search operators.",
+  h1="How to Search X for Video Posts",
+  lede="Video is where the primary footage lives — a speech, a goal, a moment as it happened. filter:videos returns only the posts that carry a clip.",
+  crumb="Search Videos",
+  toc=["The filter:videos operator","Find event footage","Combine with location","Skip the commentary"],
+  body="""<p>When you want footage rather than reactions, <code>filter:videos</code> is the operator. It returns posts carrying native video.</p>
+
+<h2 id="op">The filter:videos operator</h2>
+<pre><code>yourtopic filter:videos</code></pre>
+<p>It's the video sibling of <a href="/search-images/">filter:images</a> — same mechanics, video instead of stills.</p>
+
+<h2 id="event">Find event footage</h2>
+<p>Looking for a specific moment — a keynote, a match, a statement? Combine a phrase with the video filter:</p>
+<pre><code>"event name" filter:videos since:2026-06-01 until:2026-06-02</code></pre>
+<p>A tight <a href="/search-by-date/">date window</a> matters for events — you want the footage from that day, not the recaps.</p>
+
+<h2 id="location">Combine with location</h2>
+<pre><code>filter:videos near:"city name" within:20mi min_faves:100</code></pre>
+<p>This surfaces clips filmed on the ground rather than commentary filmed elsewhere. Strong for local news and <a href="/journalist-verification/">verification</a>.</p>
+
+<h2 id="commentary">Skip the commentary</h2>
+<ul>
+<li><code>-filter:retweets</code> — original clips only, not reshared ones.</li>
+<li><code>-filter:replies</code> — drops people responding with a quote-video.</li>
+<li><code>min_faves:500</code> — jumps to the clips with real reach.</li>
+</ul>
+<p>One caveat: <code>filter:videos</code> catches native video, not YouTube links — those are <a href="/search-by-domain/">link posts</a>, so use <code>url:youtube.com</code> for those instead. A <a href="/">search builder</a> makes switching between media types a dropdown instead of a syntax lookup.</p>
+"""
+))
+
+# ---------- 16. Industry: real estate ----------
+PAGES.append(dict(
+  slug="real-estate-search",
+  title="Twitter Advanced Search for Real Estate Agents | TweetQuery",
+  desc="Real estate search recipes for X (Twitter): find buyers and sellers, 'just listed' posts, and local market chatter with advanced search operators.",
+  h1="X Advanced Search for Real Estate",
+  lede="Real estate runs on local knowledge and timing. Advanced search surfaces buyers, sellers and market chatter in your specific area — before it hits the portals.",
+  crumb="Real Estate",
+  toc=["Find buyers & sellers","'Just listed' and just sold","Local market chatter","Landlord & investor talk"],
+  body="""<p>Most real estate social advice is \"post more listings.\" The higher-leverage move is <em>searching</em> — finding the people already signaling they want to move.</p>
+
+<h2 id="buyers">Find buyers &amp; sellers</h2>
+<p>People announce intent before they contact an agent:</p>
+<pre><code>(\"looking to buy\" OR \"first home\" OR \"selling our house\") near:\"your city\" within:40mi -filter:replies</code></pre>
+<p>A location filter keeps it to your market. Exclude replies to get original posts, not agents responding.</p>
+
+<h2 id="listed">\"Just listed\" and just sold</h2>
+<pre><code>(\"just listed\" OR \"just sold\" OR \"open house\") near:\"your city\" within:25mi since:2026-11-01</code></pre>
+<p>A <a href="/search-by-date/">recent date window</a> keeps it to active listings. Watch competing agents' activity this way too.</p>
+
+<h2 id="market">Local market chatter</h2>
+<pre><code>(\"housing market\" OR \"home prices\" OR \"mortgage rates\") near:\"your city\" min_faves:50</code></pre>
+<p>The engagement floor surfaces the posts residents actually engage with — what people are worried about, what they're celebrating. That's your content calendar and your talking points.</p>
+
+<h2 id="investors">Landlord &amp; investor talk</h2>
+<pre><code>(\"rental property\" OR \"buy to let\" OR \"cash flow\") (\"looking for\" OR recommend) ?</code></pre>
+<p>The <code>?</code> isolates questions — investors asking for recommendations are potential clients or referral partners. See <a href="/find-questions/">how to find questions on X</a>.</p>
+<p>Save your best queries and re-run them weekly. A <a href="/">search builder</a> makes that a filter set instead of a retyped query.</p>
+"""
+))
+
+# ---------- 17. Industry: crypto ----------
+PAGES.append(dict(
+  slug="crypto-search",
+  title="Twitter Advanced Search for Crypto (Crypto Twitter Research) | TweetQuery",
+  desc="Crypto Twitter research recipes for X: token sentiment, dev updates, rug-pull warnings and on-chain chatter with advanced search operators.",
+  h1="X Advanced Search for Crypto",
+  lede="Crypto Twitter is where tokens get researched, shilled and called out in real time. Advanced search cuts the noise and surfaces what's actually moving.",
+  crumb="Crypto",
+  toc=["Token research","Sentiment & momentum","Dev & ecosystem updates","Avoiding the shills"],
+  body="""<p>\"Crypto Twitter\" is a searched concept for a reason — it moves markets and narratives. The problem is noise. Operators help you find signal.</p>
+
+<h2 id="token">Token research</h2>
+<pre><code>(\"$TOKEN\" OR \"tokenname\") min_faves:100 -filter:replies</code></pre>
+<p>The engagement floor skips the bot spam and surfaces what real accounts are saying. Combining the ticker and the name catches both styles.</p>
+
+<h2 id="sentiment">Sentiment &amp; momentum</h2>
+<pre><code>(\"$TOKEN\") (bullish OR bearish OR \"taking profits\" OR \"backed up the truck\") since:2026-06-01</code></pre>
+<p>Pair with a <a href="/search-by-date/">date window</a> to see how a narrative shifted around a move or an announcement.</p>
+
+<h2 id="dev">Dev &amp; ecosystem updates</h2>
+<pre><code>from:projecthandle filter:verified -filter:replies</code></pre>
+<p>Filter to the project's own account, verified, original posts — the actual announcements, not the reply-guys. Add <a href="/search-by-domain/">url:</a> to catch posts linking their docs or blog.</p>
+
+<h2 id="shills">Avoiding the shills</h2>
+<p>Crypto search is polluted by paid promotion. Three filters help:</p>
+<ul>
+<li><code>-filter:retweets</code> — drop the coordinated reshare waves.</li>
+<li><code>filter:verified</code> — lean toward accounts with some accountability.</li>
+<li><code>min_faves:200</code> — organic reach is harder to fake at volume.</li>
+</ul>
+<p>Nothing here is financial advice — it's search technique. A <a href="/">search builder</a> lets you swap the ticker and re-run the same filter set across tokens.</p>
+"""
+))
+
 def build():
     for p in PAGES:
         canon = f"{SITE}/{p['slug']}/"

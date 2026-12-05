@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Search Tweets Linking a Website (url: operator) | TweetQuery</title>
+<meta name="description" content="Find every X (Twitter) post linking to a specific website with the url: operator — track who's sharing your site, press coverage and citations.">
+<link rel="canonical" href="https://tweetquery.com/search-by-domain/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Search X for Posts Linking a Website","description":"Find every X (Twitter) post linking to a specific website with the url: operator — track who's sharing your site, press coverage and citations.","author":{"@type":"Organization","name":"TweetQuery"},"publisher":{"@type":"Organization","name":"TweetQuery"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#reference">Operators</a>
+      <a href="../#recipes">Recipes</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Search by Domain</div>
+  <h1>How to Search X for Posts Linking a Website</h1>
+  <p class="lede">The url: operator is the most under-documented useful search on X. It shows every post linking a domain — who's sharing your site, where a press release is circulating, who's citing a source.</p>
+  <div class="updated">Updated December 2026</div>
+  <nav class="toc"><b>On this page</b><ul><li><a href="#the-url:-operator">The url: operator</a></li><li><a href="#track-your-own-site">Track your own site</a></li><li><a href="#monitor-a-competitor">Monitor a competitor</a></li><li><a href="#press-and-citations">Press & citations</a></li><li><a href="#gotchas">Gotchas</a></li></ul></nav>
+  <div class="body">
+<p>If you've ever wanted to know <em>who on X is linking to a website</em>, <code>url:</code> is the operator. Almost no mainstream guide explains it well, and it's one of the most useful for marketers, PRs and researchers.</p>
+
+<h2 id="op">The url: operator</h2>
+<pre><code>url:example.com</code></pre>
+<p>Returns posts containing a link to that domain. You don't need the <code>https://</code> or <code>www.</code> — just the domain.</p>
+
+<h2 id="own">Track your own site</h2>
+<p>See who's sharing your content and what they say about it. Combine with an engagement floor to surface the shares with real reach:</p>
+<pre><code>url:yourblog.com min_faves:50</code></pre>
+<p>Add <code>-from:yourhandle</code> to drop your own promotional posts and see only what <em>others</em> share.</p>
+
+<h2 id="competitor">Monitor a competitor</h2>
+<pre><code>url:competitor.com -from:competitor</code></pre>
+<p>Who's linking to them — customers, reviewers, press. This is competitive intel you'd normally need a paid tool for. See also <a href="/competitor-research/">competitor research on X</a>.</p>
+
+<h2 id="press">Press &amp; citations</h2>
+<p>Released something to the press? Track where the domain is being shared as it spreads:</p>
+<pre><code>url:news.yourdomain.com since:2026-06-01 -filter:retweets</code></pre>
+<p>Excluding reposts shows the people who <em>authored</em> a share, not just the echo.</p>
+
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+<li><code>url:</code> matches the visible link, so shortened or rewrapped URLs may not match the way you expect.</li>
+<li>It won't catch posts that mention your site in text without actually linking it — pair it with a brand-name search for full coverage (<a href="/brand-monitoring/">brand monitoring</a>).</li>
+<li>It's exact on the domain, so <code>url:blog.example.com</code> and <code>url:example.com</code> are different searches.</li>
+</ul>
+<p>A <a href="/">search builder</a> with a domain field keeps the syntax clean while you test variations.</p>
+
+  </div>
+  <div class="cta">
+    <h3>Build this search without the syntax</h3>
+    <p>Fill in the filters and TweetQuery writes the X search query for you — free, no account.</p>
+    <a href="../#builder"><button class="primary">Open the search builder</button></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>

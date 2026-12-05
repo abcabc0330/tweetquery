@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Search Tweets with Images Only (filter:images) | TweetQuery</title>
+<meta name="description" content="Find X (Twitter) posts with images using filter:images — source photos from an event, pull visual references, or track memes with search operators.">
+<link rel="canonical" href="https://tweetquery.com/search-images/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Search X for Posts with Images","description":"Find X (Twitter) posts with images using filter:images — source photos from an event, pull visual references, or track memes with search operators.","author":{"@type":"Organization","name":"TweetQuery"},"publisher":{"@type":"Organization","name":"TweetQuery"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#reference">Operators</a>
+      <a href="../#recipes">Recipes</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Search Images</div>
+  <h1>How to Search X for Posts with Images</h1>
+  <p class="lede">Want photos, not commentary? filter:images narrows X to posts that carry a picture — useful for sourcing event photos, visual references and tracking how an image spreads.</p>
+  <div class="updated">Updated December 2026</div>
+  <nav class="toc"><b>On this page</b><ul><li><a href="#the-filter:images-operator">The filter:images operator</a></li><li><a href="#source-event-photos">Source event photos</a></li><li><a href="#pull-visual-references">Pull visual references</a></li><li><a href="#track-an-image-spreading">Track an image spreading</a></li></ul></nav>
+  <div class="body">
+<p>X is full of people talking <em>about</em> a photo without posting it. <code>filter:images</code> cuts through that and returns only posts that actually carry an image.</p>
+
+<h2 id="op">The filter:images operator</h2>
+<pre><code>yourtopic filter:images</code></pre>
+<p>Pair it with the usual filters to cut noise. Excluding replies keeps original photo posts:</p>
+<pre><code>yourtopic filter:images -filter:replies</code></pre>
+
+<h2 id="event">Source photos from an event</h2>
+<p>For breaking news or a local event, combine images with <a href="/search-by-location/">location</a> and a <a href="/search-by-date/">date window</a>:</p>
+<pre><code>filter:images near:"city name" within:25mi since:2026-06-01</code></pre>
+<p>You get on-the-ground photos instead of people reacting to them. Journalists and fact-checkers use this exact pattern — see <a href="/journalist-verification/">verification workflows</a>.</p>
+
+<h2 id="references">Pull visual references</h2>
+<p>Designers and mood-board builders use it to harvest real-world imagery:</p>
+<pre><code>filter:images "interior design" min_faves:200</code></pre>
+<p>The engagement floor surfaces the photos that actually resonated, not the long tail.</p>
+
+<h2 id="spread">Track an image spreading</h2>
+<pre><code>filter:images "event name" -filter:retweets min_faves:100</code></pre>
+<p>Excluding reposts shows the original photo posts, so you can see where an image first appeared and how it traveled. Add an engagement floor to jump to the versions with reach.</p>
+<p>A <a href="/">search builder</a> has a media picker, so you can select images, video or GIFs without remembering which filter does which.</p>
+
+  </div>
+  <div class="cta">
+    <h3>Build this search without the syntax</h3>
+    <p>Fill in the filters and TweetQuery writes the X search query for you — free, no account.</p>
+    <a href="../#builder"><button class="primary">Open the search builder</button></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>

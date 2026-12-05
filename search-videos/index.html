@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Search Tweets with Videos (filter:videos) | TweetQuery</title>
+<meta name="description" content="Find X (Twitter) posts with video using filter:videos — locate clips of an event, a speech, or a moment with search operators.">
+<link rel="canonical" href="https://tweetquery.com/search-videos/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Search X for Video Posts","description":"Find X (Twitter) posts with video using filter:videos — locate clips of an event, a speech, or a moment with search operators.","author":{"@type":"Organization","name":"TweetQuery"},"publisher":{"@type":"Organization","name":"TweetQuery"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#reference">Operators</a>
+      <a href="../#recipes">Recipes</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Search Videos</div>
+  <h1>How to Search X for Video Posts</h1>
+  <p class="lede">Video is where the primary footage lives — a speech, a goal, a moment as it happened. filter:videos returns only the posts that carry a clip.</p>
+  <div class="updated">Updated December 2026</div>
+  <nav class="toc"><b>On this page</b><ul><li><a href="#the-filter:videos-operator">The filter:videos operator</a></li><li><a href="#find-event-footage">Find event footage</a></li><li><a href="#combine-with-location">Combine with location</a></li><li><a href="#skip-the-commentary">Skip the commentary</a></li></ul></nav>
+  <div class="body">
+<p>When you want footage rather than reactions, <code>filter:videos</code> is the operator. It returns posts carrying native video.</p>
+
+<h2 id="op">The filter:videos operator</h2>
+<pre><code>yourtopic filter:videos</code></pre>
+<p>It's the video sibling of <a href="/search-images/">filter:images</a> — same mechanics, video instead of stills.</p>
+
+<h2 id="event">Find event footage</h2>
+<p>Looking for a specific moment — a keynote, a match, a statement? Combine a phrase with the video filter:</p>
+<pre><code>"event name" filter:videos since:2026-06-01 until:2026-06-02</code></pre>
+<p>A tight <a href="/search-by-date/">date window</a> matters for events — you want the footage from that day, not the recaps.</p>
+
+<h2 id="location">Combine with location</h2>
+<pre><code>filter:videos near:"city name" within:20mi min_faves:100</code></pre>
+<p>This surfaces clips filmed on the ground rather than commentary filmed elsewhere. Strong for local news and <a href="/journalist-verification/">verification</a>.</p>
+
+<h2 id="commentary">Skip the commentary</h2>
+<ul>
+<li><code>-filter:retweets</code> — original clips only, not reshared ones.</li>
+<li><code>-filter:replies</code> — drops people responding with a quote-video.</li>
+<li><code>min_faves:500</code> — jumps to the clips with real reach.</li>
+</ul>
+<p>One caveat: <code>filter:videos</code> catches native video, not YouTube links — those are <a href="/search-by-domain/">link posts</a>, so use <code>url:youtube.com</code> for those instead. A <a href="/">search builder</a> makes switching between media types a dropdown instead of a syntax lookup.</p>
+
+  </div>
+  <div class="cta">
+    <h3>Build this search without the syntax</h3>
+    <p>Fill in the filters and TweetQuery writes the X search query for you — free, no account.</p>
+    <a href="../#builder"><button class="primary">Open the search builder</button></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>

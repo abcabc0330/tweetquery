@@ -12,5 +12,10 @@
   <url><loc>https://tweetquery.com/journalist-verification/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tweetquery.com/job-hunting/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tweetquery.com/advanced-search-vs-regular/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/search-by-domain/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/search-images/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/search-videos/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/real-estate-search/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/crypto-search/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tweetquery.com/tweetstorm-alternative/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
