@@ -69,7 +69,7 @@ open("index.html", "w").write(html)
 print("index.html guides updated:", len(PAGES), "links")
 
 # --- regenerate sitemap ---
-urls = [""] + [f"/{slug}/" for slug, _, _ in PAGES]
+urls = [""] + ["/tools/", "/pricing/"] + [f"/{slug}/" for slug, _, _ in PAGES]  # static pages + content pages
 pri = {"": "1.0", "/search-operators/": "0.9"}
 lines = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
