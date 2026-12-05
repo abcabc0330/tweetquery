@@ -1,9 +1,0 @@
-name = "tweetquery"
-compatibility_date = "2026-12-01"
-
-# Cloudflare Pages: static asset site.
-# Deploy: npx wrangler pages deploy . --project-name=tweetquery
-# Or connect the repo in the Cloudflare dashboard — no build command, output dir = "/"
-
-[assets]
-directory = "."
