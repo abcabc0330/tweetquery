@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://tweetquery.com/tools/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Free Twitter Tools","itemListElement":[{"@type":"ListItem","position":1,"name":"Hashtag generator"},{"@type":"ListItem","position":2,"name":"Bio generator"},{"@type":"ListItem","position":3,"name":"Handle generator"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Free Twitter Tools","itemListElement":[{"@type":"ListItem","position":1,"name":"Hashtag generator"},{"@type":"ListItem","position":2,"name":"Bio generator"},{"@type":"ListItem","position":3,"name":"Handle generator"},{"@type":"ListItem","position":4,"name":"Tweet screenshot"},{"@type":"ListItem","position":5,"name":"Video downloader"},{"@type":"ListItem","position":6,"name":"Tweet splitter"},{"@type":"ListItem","position":7,"name":"Character counter"},{"@type":"ListItem","position":8,"name":"URL & ID parser"},{"@type":"ListItem","position":9,"name":"Font generator"},{"@type":"ListItem","position":10,"name":"Bookmark manager"},{"@type":"ListItem","position":11,"name":"Image downloader"},{"@type":"ListItem","position":12,"name":"Thread reader"}]}</script>
 <style>
 .tools{display:grid;grid-template-columns:1fr;gap:18px;margin:28px 0}
 .tool{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:22px}
@@ -26,6 +26,40 @@
 .hub .card h4{margin:0 0 6px;font-size:15px}
 .hub .card p{margin:0;font-size:13px;color:var(--muted)}
 select.tone{background:#0b1017;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 11px;font:14px inherit}
+.tool textarea{width:100%;max-width:100%;min-width:0;background:#0b1017;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px;font:14px/1.5 inherit;resize:vertical}
+.tool input{min-width:0;max-width:100%}
+.tool .btnrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.tool .chkline{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer;color:var(--text);margin-top:10px}
+.tool .chkline input{width:16px;height:16px;accent-color:var(--accent);flex:none}
+.seg{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:12px 14px;margin-top:10px;min-width:0}
+.seg .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.seg .meta .n{font-size:12.5px;color:var(--muted)}
+.seg pre{margin:0;font:13px/1.55 inherit;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;color:#c4ced9}
+.countline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.countline b{color:var(--accent)}
+.countline.over b{color:#f4212e}
+.bar{height:8px;background:#080c11;border:1px solid var(--border);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+.bar.over>i{background:#f4212e}
+.fields{display:grid;gap:10px;margin-top:12px}
+.fieldrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;min-width:0}
+.fieldrow .fieldlabel{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.fieldrow code{display:block;background:#080c11;border:1px solid var(--border);border-radius:6px;padding:8px 10px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;word-break:break-word;min-width:0;color:#9fd2ff}
+.fontgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:12px}
+.fontcard{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;min-width:0}
+.fontcard b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:8px}
+.fontcard .sample{font-size:17px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word;min-height:26px}
+.fontcard button{margin-top:10px;padding:5px 10px;font-size:12.5px}
+.bmadd{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.bmadd textarea{flex:1 1 260px}
+.bmlist{display:grid;gap:10px;margin-top:12px}
+.bmrow{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;min-width:0}
+.bmrow .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bmrow .head a{font-size:14px;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.bmrow .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:10px}
+.bmrow input[type=text]{width:100%;font-size:13px;padding:7px 9px}
+.badge2{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 8px;font-size:11.5px;white-space:nowrap}
+.hint2{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -109,12 +143,91 @@ select.tone{background:#0b1017;border:1px solid var(--border);color:var(--text);
       <div class="out" id="vid-out">Paste a link to a public post that has a video.</div>
     </div>
 
+    <div class="tool" id="split-tool">
+      <h3>Tweet splitter</h3>
+      <p class="desc">Paste long text and get X-sized posts. Breaks at word boundaries and counts URLs and CJK characters the way X does.</p>
+      <textarea id="split-in" rows="5" placeholder="Paste the long text you want to turn into a thread…"></textarea>
+      <label class="chkline"><input type="checkbox" id="split-num"> Add 1/ 2/ 3/ numbering</label>
+      <div class="btnrow">
+        <button class="primary" id="split-go">Split into posts</button>
+        <button id="split-copyall">Copy all</button>
+      </div>
+      <div id="split-out"></div>
+    </div>
+
+    <div class="tool" id="counter-tool">
+      <h3>Character counter</h3>
+      <p class="desc">Live count with X rules: URLs count as 23, CJK and emoji count as 2.</p>
+      <textarea id="counter-in" rows="4" placeholder="What's happening?"></textarea>
+      <div class="countline" id="counter-line"><span><b id="counter-count">0 of 280</b> · <span id="counter-remain">280 remaining</span></span><a id="counter-split" href="#split-tool" style="display:none">Split it into a thread →</a></div>
+      <div class="bar" id="counter-bar"><i></i></div>
+    </div>
+
+    <div class="tool" id="parser-tool">
+      <h3>URL &amp; ID parser</h3>
+      <p class="desc">Paste a post URL, a bare tweet ID, or text containing a link. Get the ID, handle, permalink and the post date decoded from its Snowflake ID.</p>
+      <div class="row">
+        <input type="text" id="parser-in" placeholder="https://x.com/handle/status/1234567890123456789">
+        <button class="primary" id="parser-go">Parse</button>
+      </div>
+      <div class="fields" id="parser-out"></div>
+    </div>
+
+    <div class="tool" id="font-tool">
+      <h3>Font generator</h3>
+      <p class="desc">Turn plain text into Unicode styles you can paste anywhere. Nothing is uploaded.</p>
+      <textarea id="font-in" rows="3" placeholder="Type the text you want to style..."></textarea>
+      <div class="fontgrid" id="font-out"></div>
+    </div>
+
+    <div class="tool" id="bookmark-tool">
+      <h3>Bookmark manager</h3>
+      <p class="desc">A private, local library for links you want to keep. Stored only in this browser's localStorage — nothing is sent anywhere.</p>
+      <div class="bmadd">
+        <textarea id="bm-urls" rows="3" placeholder="Paste URLs, one per line (up to 50)..."></textarea>
+        <button class="primary" id="bm-add">Add</button>
+      </div>
+      <div class="btnrow">
+        <input type="text" id="bm-search" placeholder="Search links, author, tags, notes…" style="flex:1 1 220px">
+      </div>
+      <div class="btnrow">
+        <button id="bm-export-json">Export JSON</button>
+        <button id="bm-export-md">Export Markdown</button>
+        <button id="bm-import">Import file</button>
+        <button id="bm-clear">Delete everything</button>
+        <input type="file" id="bm-file" accept="application/json,.json" style="display:none">
+      </div>
+      <p class="hint2" id="bm-count">0 bookmarks</p>
+      <div class="bmlist" id="bm-list"></div>
+    </div>
+
+    <div class="tool" id="image-tool">
+      <h3>Image downloader</h3>
+      <p class="desc">Paste a public X post link to get its original photos. Runs on our server resolver, public posts only.</p>
+      <div class="row">
+        <input type="text" id="img-in" placeholder="https://x.com/handle/status/123456789">
+        <button class="primary" id="img-go">Get images</button>
+      </div>
+      <div class="out" id="img-out">Paste a link to a public post that has photos.</div>
+    </div>
+
+    <div class="tool" id="thread-tool">
+      <h3>Thread reader</h3>
+      <p class="desc">Read a public X thread as plain text. Runs on our server resolver, public posts only.</p>
+      <div class="row">
+        <input type="text" id="thread-in" placeholder="https://x.com/handle/status/123456789">
+        <button class="primary" id="thread-go">Read thread</button>
+      </div>
+      <div class="out" id="thread-out">Paste a link to a public thread or single post.</div>
+    </div>
+
+
 
   </div>
 
   <div class="body" style="max-width:780px">
     <h2>How these work</h2>
-    <p>These three run entirely in your browser using word combinations and templates — no API, no waiting, and nothing you type leaves your device. That's why they're free and instant. For AI-written tweets that go deeper than templates, see our <a href="../pricing/">Pro plans</a> (in development).</p>
+    <p>Hashtag, bio, handle, splitter, counter, parser, font generator, bookmark manager and screenshot run entirely in your browser — nothing you type leaves your device, and bookmarks live only in your browser's localStorage. Video, image and thread tools use our server resolver for public posts only; private or login-gated posts cannot be fetched. For AI-written tweets that go deeper than templates, see our <a href="../pricing/">Pro plans</a> (in development).</p>
     <p>Looking to <em>find</em> tweets rather than write them? The <a href="../">advanced search builder</a> is the main event — free, all 23 filters.</p>
   </div>
 </section>
@@ -239,7 +352,7 @@ $('shot-go').onclick=renderShot;
 $('shot-dl').onclick=()=>{if(!lastPng)return;const a=document.createElement('a');a.href=lastPng;a.download='tweet-screenshot.png';a.click();};
 
 /* Video downloader (backend Worker) */
-const VID_API='https://tweetquery-video.<SUBDOMAIN>.workers.dev/api/video';
+const VID_API='https://tweetquery-video.workerabc.workers.dev/api/video';
 $('vid-go').onclick=async()=>{
   const link=$('vid-in').value.trim();
   const out=$('vid-out');
@@ -253,6 +366,273 @@ $('vid-go').onclick=async()=>{
   }catch(e){out.textContent='Could not reach the resolver. Try again in a moment.';}
 };
 
+
+/* Shared X-weighted character count (URLs 23, CJK/emoji 2, else 1) */
+function countChars(s){
+  if(!s) return 0;
+  s=String(s).replace(/https?:\/\/[^\s<>"']+|www\.[^\s<>"']+/gi,'\u0001');
+  let n=0;
+  for(const ch of s){
+    const cp=ch.codePointAt(0);
+    if(cp===1){n+=23;continue;}
+    if(cp===0xFE0F||cp===0x200D)continue;
+    if((cp>=0x1100&&cp<=0x115F)||(cp>=0x2E80&&cp<=0xA4CF)||(cp>=0xAC00&&cp<=0xD7A3)||
+       (cp>=0xF900&&cp<=0xFAFF)||(cp>=0xFE10&&cp<=0xFE6F)||(cp>=0xFF00&&cp<=0xFF60)||
+       (cp>=0xFFE0&&cp<=0xFFE6)||(cp>=0x2600&&cp<=0x27BF)||(cp>=0x1F000&&cp<=0x1FAFF)||
+       (cp>=0x20000&&cp<=0x3FFFD)) n+=2;
+    else n+=1;
+  }
+  return n;
+}
+function escAttr(s){return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
+/* Tweet splitter */
+let splitParts=[];
+function splitRaw(text,limit){
+  const out=[];let cur='';
+  const flush=()=>{if(cur){out.push(cur);cur='';}};
+  for(const tok of String(text).split(/\s+/).filter(Boolean)){
+    if(countChars(tok)>limit){
+      flush();let piece='';
+      for(const ch of tok){
+        if(piece&&countChars(piece+ch)>limit){out.push(piece);piece=ch;}
+        else piece+=ch;
+      }
+      if(piece)out.push(piece);
+      continue;
+    }
+    const next=cur?cur+' '+tok:tok;
+    if(countChars(next)<=limit)cur=next;
+    else{flush();cur=tok;}
+  }
+  flush();return out;
+}
+function renderSplit(){
+  const text=$('split-in').value.trim();
+  const numbered=$('split-num').checked;
+  const box=$('split-out');
+  if(!text){splitParts=[];box.innerHTML='';return;}
+  let reserve=numbered?8:0;
+  let parts=splitRaw(text,280-reserve);
+  if(numbered){
+    const need=2*String(parts.length).length+2;
+    if(need>reserve){reserve=need;parts=splitRaw(text,280-reserve);}
+    const n=parts.length;
+    parts=parts.map((p,i)=>p+' '+(i+1)+'/'+n);
+  }
+  splitParts=parts;
+  box.innerHTML=parts.map((p,i)=>`<div class="seg"><div class="meta"><span class="n">Post ${i+1} of ${parts.length} · ${countChars(p)} chars</span><button data-copy="${i}">Copy</button></div><pre>${esc(p)}</pre></div>`).join('');
+  box.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=()=>copy(parts[+b.dataset.copy],b));
+}
+$('split-in').addEventListener('input',renderSplit);
+$('split-num').addEventListener('change',renderSplit);
+$('split-go').onclick=renderSplit;
+$('split-copyall').onclick=()=>{if(splitParts.length)copy(splitParts.join('\n\n'),$('split-copyall'));};
+
+/* Character counter */
+function updateCounter(){
+  const n=countChars($('counter-in').value), over=n>280;
+  $('counter-count').textContent=n+' of 280';
+  $('counter-remain').textContent=over?(n-280)+' over':(280-n)+' remaining';
+  $('counter-line').classList.toggle('over',over);
+  $('counter-bar').classList.toggle('over',over);
+  $('counter-bar').firstElementChild.style.width=Math.min(100,n/280*100)+'%';
+  $('counter-split').style.display=over?'':'none';
+}
+$('counter-in').addEventListener('input',updateCounter);
+
+/* URL & ID parser */
+function snowflakeDate(id){
+  try{
+    const ms=Number((BigInt(id)>>22n)+1288834974657n);
+    const d=new Date(ms);
+    return isNaN(d.getTime())?'—':d.toISOString().replace('T',' ').slice(0,19)+' UTC';
+  }catch(e){return '—';}
+}
+function parseTweet(){
+  const raw=$('parser-in').value.trim(), out=$('parser-out');
+  const m=raw.match(/(?:https?:\/\/)?(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status(?:es)?\/(\d+)/i);
+  const id=m?m[2]:((raw.match(/\d{10,20}/)||[])[0]||'');
+  if(!id){out.innerHTML='<p class="hint2">Paste a post URL or a tweet ID to see its details.</p>';return;}
+  const handle=m?m[1]:'';
+  const permalink=handle?`https://x.com/${handle}/status/${id}`:`https://x.com/i/web/status/${id}`;
+  const fields=[['Tweet ID',id],['Username',handle?'@'+handle:'Not present in input'],['Permalink',permalink],['Posted (from Snowflake ID)',snowflakeDate(id)]];
+  out.innerHTML=fields.map(([label,val],i)=>`<div class="fieldrow"><div><span class="fieldlabel">${esc(label)}</span><code id="pf-${i}">${esc(val)}</code></div><button data-copy="pf-${i}">Copy</button></div>`).join('')+(handle?'':'<p class="hint2">No username in the input, so the permalink uses the /i/web/ form.</p>');
+  out.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent,b));
+}
+$('parser-go').onclick=parseTweet;
+$('parser-in').addEventListener('keydown',e=>{if(e.key==='Enter')parseTweet();});
+
+/* Unicode font generator */
+function makeFont(up,lo,digits,over){
+  return s=>Array.from(s,ch=>{
+    if(over&&Object.prototype.hasOwnProperty.call(over,ch))return over[ch];
+    const c=ch.codePointAt(0);
+    if(c>=65&&c<=90)return String.fromCodePoint(up+c-65);
+    if(c>=97&&c<=122)return String.fromCodePoint(lo+c-97);
+    if(digits&&c>=48&&c<=57)return String.fromCodePoint(digits+c-48);
+    return ch;
+  }).join('');
+}
+const FONTS=[
+  {name:'Bold',fn:makeFont(0x1D400,0x1D41A,0x1D7CE)},
+  {name:'Italic',fn:makeFont(0x1D434,0x1D44E,0,{h:'ℎ'})},
+  {name:'Bold italic',fn:makeFont(0x1D468,0x1D482)},
+  {name:'Script',fn:makeFont(0x1D49C,0x1D4B3,0,{B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',L:'ℒ',M:'ℳ',R:'ℛ',e:'ℯ',g:'ℊ',o:'ℴ'})},
+  {name:'Fraktur',fn:makeFont(0x1D504,0x1D51E,0,{C:'ℭ',H:'ℌ',I:'ℑ',R:'ℜ',Z:'ℨ'})},
+  {name:'Double-struck',fn:makeFont(0x1D538,0x1D552,0x1D7D8,{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'})},
+  {name:'Monospace',fn:makeFont(0x1D670,0x1D68A,0x1D7F6)},
+  {name:'Small caps',fn:s=>Array.from(s,ch=>({a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'ꜱ',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'}[ch]||ch)).join('')},
+  {name:'Superscript',fn:s=>Array.from(s,ch=>({'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','f':'ᶠ','g':'ᵍ','h':'ʰ','i':'ⁱ','j':'ʲ','k':'ᵏ','l':'ˡ','m':'ᵐ','n':'ⁿ','o':'ᵒ','p':'ᵖ','r':'ʳ','s':'ˢ','t':'ᵗ','u':'ᵘ','v':'ᵛ','w':'ʷ','x':'ˣ','y':'ʸ','z':'ᶻ','+':'⁺','-':'⁻','=':'⁼'}[ch]||ch)).join('')},
+  {name:'Subscript',fn:s=>Array.from(s,ch=>({'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','a':'ₐ','e':'ₑ','h':'ₕ','i':'ᵢ','j':'ⱼ','k':'ₖ','l':'ₗ','m':'ₘ','n':'ₙ','o':'ₒ','p':'ₚ','r':'ᵣ','s':'ₛ','t':'ₜ','u':'ᵤ','v':'ᵥ','x':'ₓ'}[ch]||ch)).join('')}
+];
+function renderFonts(){
+  const s=$('font-in').value;
+  if(!s.trim()){$('font-out').innerHTML='<p class="hint2">Type something above to see styled versions.</p>';return;}
+  $('font-out').innerHTML=FONTS.map((f,i)=>`<div class="fontcard"><b>${f.name}</b><div class="sample">${esc(f.fn(s))}</div><button data-copy="${i}">Copy</button></div>`).join('');
+  $('font-out').querySelectorAll('button[data-copy]').forEach(b=>b.onclick=()=>copy(FONTS[+b.dataset.copy].fn(s),b));
+}
+$('font-in').addEventListener('input',renderFonts);
+
+/* Local bookmark manager */
+const BM_KEY='tq_bookmarks';
+function loadBookmarks(){
+  try{const v=JSON.parse(localStorage.getItem(BM_KEY)||'[]');return Array.isArray(v)?v.slice(0,50):[];}
+  catch(e){return [];}
+}
+let bookmarks=loadBookmarks();
+function saveBookmarks(){
+  try{localStorage.setItem(BM_KEY,JSON.stringify(bookmarks));}catch(e){}
+}
+function bookmarkFromUrl(raw){
+  const url=raw.trim();
+  const m=url.match(/https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status(?:es)?\/(\d+)/i);
+  let host=url;
+  try{host=new URL(url).hostname.replace(/^www\./,'');}catch(e){}
+  const author=m?'@'+m[1]:'';
+  const lower=url.toLowerCase();
+  let type='Text';
+  if(/\.pdf|\/articles\//.test(lower))type='Article';
+  else if(/thread/.test(lower))type='Thread';
+  else if(/video|vimeo|youtube|youtu\.be|\.mp4/.test(lower))type='Video';
+  else if(/photo|image|imgur|\.jpe?g|\.png/.test(lower))type='Photo';
+  else if(!/(x|twitter)\.com/.test(lower))type='Article';
+  return {id:String(Date.now())+Math.random().toString(36).slice(2,7),url,title:m?`Post by ${author} · ${m[2]}`:host,author,tags:'',note:'',type,added:new Date().toISOString()};
+}
+function renderBookmarks(){
+  const q=$('bm-search').value.trim().toLowerCase();
+  const list=q?bookmarks.filter(b=>[b.title,b.author,b.tags,b.note,b.url].join(' ').toLowerCase().includes(q)):bookmarks;
+  $('bm-count').textContent=bookmarks.length+' bookmark'+(bookmarks.length===1?'':'s')+(q?' · '+list.length+' shown':'');
+  if(!list.length){
+    $('bm-list').innerHTML=`<p class="hint2">${q?'No bookmarks match that search.':'No bookmarks yet. Paste a few links above to start your library.'}</p>`;
+    return;
+  }
+  $('bm-list').innerHTML=list.map(b=>`<div class="bmrow" data-id="${escAttr(b.id)}"><div class="head"><a href="${escAttr(b.url)}" target="_blank" rel="noopener">${esc(b.title||b.url)}</a><div><span class="badge2">${esc(b.type||'Text')}</span> <button data-del="${escAttr(b.id)}">Delete</button></div></div><div class="inputs"><input type="text" data-field="tags" value="${escAttr(b.tags||'')}" placeholder="tags, comma separated"><input type="text" data-field="note" value="${escAttr(b.note||'')}" placeholder="note"></div>${b.author?`<p class="hint2">${esc(b.author)}</p>`:''}</div>`).join('');
+}
+function addBookmarks(){
+  const lines=$('bm-urls').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,50);
+  const seen=new Set(bookmarks.map(b=>b.url));
+  let added=0;
+  for(const line of lines){
+    if(bookmarks.length>=50)break;
+    if(seen.has(line)||!(/^https?:\/\//i.test(line)||/^(?:x|twitter)\.com\//i.test(line)))continue;
+    const url=/^https?:\/\//i.test(line)?line:'https://'+line;
+    bookmarks.push(bookmarkFromUrl(url));seen.add(line);added++;
+  }
+  $('bm-urls').value='';
+  if(added){saveBookmarks();}
+  renderBookmarks();
+}
+$('bm-add').onclick=addBookmarks;
+$('bm-search').addEventListener('input',renderBookmarks);
+$('bm-list').addEventListener('input',e=>{
+  const f=e.target.dataset.field;
+  if(!f)return;
+  const b=bookmarks.find(x=>x.id===e.target.closest('.bmrow').dataset.id);
+  if(b){b[f]=e.target.value;saveBookmarks();}
+});
+$('bm-list').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-del]');
+  if(!btn)return;
+  bookmarks=bookmarks.filter(b=>b.id!==btn.dataset.del);
+  saveBookmarks();renderBookmarks();
+});
+function downloadText(name,text,type){
+  const blob=new Blob([text],{type:type+';charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('bm-export-json').onclick=()=>downloadText('tweetquery-bookmarks.json',JSON.stringify(bookmarks,null,2),'application/json');
+$('bm-export-md').onclick=()=>{
+  const lines=['# TweetQuery bookmarks',''];
+  bookmarks.forEach(b=>{
+    lines.push(`- [${b.title||b.url}](${b.url}) — ${b.type||'Text'}${b.author?' by '+b.author:''}`);
+    if(b.tags)lines.push(`  - Tags: ${b.tags}`);
+    if(b.note)lines.push(`  - Note: ${b.note}`);
+  });
+  downloadText('tweetquery-bookmarks.md',lines.join('\n'),'text/markdown');
+};
+$('bm-import').onclick=()=>$('bm-file').click();
+$('bm-file').onchange=async()=>{
+  const f=$('bm-file').files[0];
+  if(!f)return;
+  try{
+    const data=JSON.parse(await f.text());
+    const arr=Array.isArray(data)?data:(data&&Array.isArray(data.bookmarks)?data.bookmarks:null);
+    if(!arr)throw new Error('bad format');
+    const seen=new Set(bookmarks.map(b=>b.url));
+    arr.slice(0,50).forEach(raw=>{
+      if(bookmarks.length>=50)return;
+      const url=typeof raw==='string'?raw:(raw&&raw.url);
+      if(!url||seen.has(url))return;
+      const b=bookmarkFromUrl(String(url));
+      if(raw&&typeof raw==='object'){
+        b.tags=String(raw.tags||'');b.note=String(raw.note||'');
+        if(raw.type)b.type=String(raw.type);
+      }
+      bookmarks.push(b);seen.add(url);
+    });
+    saveBookmarks();renderBookmarks();
+  }catch(e){alert('That file is not a valid bookmark export.');}
+  $('bm-file').value='';
+};
+$('bm-clear').onclick=()=>{
+  if(!bookmarks.length||!confirm('Delete all bookmarks from this browser?'))return;
+  bookmarks=[];saveBookmarks();renderBookmarks();
+};
+
+/* Image + thread readers (same Worker, public posts only) */
+const WORKER_BASE=VID_API.replace(/\/api\/video$/,'/api');
+async function resolvePost(input,out,endpoint,label){
+  const link=input.value.trim();
+  if(!/https?:\/\/(x|twitter)\.com\/.+\/status\/\d+/.test(link)){
+    out.textContent='Paste a full link like https://x.com/handle/status/123456789';return null;
+  }
+  out.textContent='Resolving '+label+'…';
+  try{
+    const r=await fetch(WORKER_BASE+'/'+endpoint+'?url='+encodeURIComponent(link));
+    const d=await r.json();
+    if(!r.ok||d.error){out.textContent=d.error||'Could not resolve that post.';return null;}
+    return d;
+  }catch(e){out.textContent='Could not reach the resolver. Try again in a moment.';return null;}
+}
+$('img-go').onclick=async()=>{
+  const d=await resolvePost($('img-in'),$('img-out'),'image','images');
+  if(!d)return;
+  if(!d.images||!d.images.length){$('img-out').textContent=d.error||'No images found on that post.';return;}
+  $('img-out').innerHTML=d.images.map((im,i)=>`<div style="margin:8px 0"><a href="${escAttr(im.url)}" target="_blank" rel="noopener" style="color:var(--accent)">Open original image ${i+1}</a>${im.alt_text?`<div class="hint2">${esc(im.alt_text)}</div>`:''}</div>`).join('');
+};
+$('thread-go').onclick=async()=>{
+  const d=await resolvePost($('thread-in'),$('thread-out'),'thread','thread');
+  if(!d)return;
+  if(!d.tweets||!d.tweets.length){$('thread-out').textContent=d.error||'No text found on that post.';return;}
+  $('thread-out').innerHTML=d.tweets.map((t,i)=>`<div style="margin-bottom:12px"><b>${esc(t.author||d.handle)}</b> <span style="color:var(--muted)">${i+1}/${d.tweets.length}</span><div style="white-space:pre-wrap">${esc(t.text)}</div></div>`).join('')+(d.note?`<div class="hint2">${esc(d.note)}</div>`:'');
+};
+
+updateCounter();
+renderFonts();
+renderBookmarks();
 </script>
 </body>
 </html>

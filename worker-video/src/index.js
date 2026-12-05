@@ -16,14 +16,18 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
 
     const url = new URL(request.url);
-    if (url.pathname !== "/api/video") {
-      return json({ error: "Use /api/video?url=..." }, 404, cors);
+    const path = url.pathname;
+    if (!["/api/video", "/api/image", "/api/thread"].includes(path)) {
+      return json({ error: "Use /api/video?url=..., /api/image?url=..., or /api/thread?url=..." }, 404, cors);
     }
 
     const target = url.searchParams.get("url") || "";
     const m = target.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status\/(\d+)/);
     if (!m) return json({ error: "Paste a full link like https://x.com/handle/status/123456789" }, 400, cors);
     const [, handle, id] = m;
+    if (path === "/api/image") return imageResponse(handle, id, cors);
+    if (path === "/api/thread") return threadResponse(handle, id, cors);
+
 
     // Primary: fxtwitter public API
     let media = null;
@@ -83,4 +87,55 @@ function json(obj, status, cors) {
     status,
     headers: { "Content-Type": "application/json", ...cors },
   });
+}
+
+// Shared fxtwitter fetch for the image and thread endpoints.
+async function fetchFxTweet(handle, id) {
+  const fx = await fetch(`https://api.fxtwitter.com/${handle}/status/${id}`, {
+    headers: { "User-Agent": "TweetQuery/1.0", Accept: "application/json" },
+  });
+  if (!fx.ok) return null;
+  const j = await fx.json();
+  return (j && j.tweet) || null;
+}
+
+// Original photos attached to a post.
+async function imageResponse(handle, id, cors) {
+  let tweet = null;
+  try { tweet = await fetchFxTweet(handle, id); } catch (e) { /* handled below */ }
+  if (!tweet) {
+    return json({ error: "Could not resolve that post. It may be private, deleted, or unavailable." }, 502, cors);
+  }
+  const all = tweet.media && tweet.media.all;
+  const images = Array.isArray(all)
+    ? all.filter((m) => m && m.type === "photo").map((m) => ({
+        url: m.url,
+        alt_text: m.alt_text || "",
+      }))
+    : [];
+  if (!images.length) {
+    return json({ error: "No images found on that post (it may be a video or text-only)." }, 404, cors);
+  }
+  return json({ id, handle, images }, 200, cors);
+}
+
+// Thread text, one entry per tweet when fxtwitter supplies a thread array.
+async function threadResponse(handle, id, cors) {
+  let tweet = null;
+  try { tweet = await fetchFxTweet(handle, id); } catch (e) { /* handled below */ }
+  if (!tweet) {
+    return json({ error: "Could not resolve that post. It may be private, deleted, or unavailable." }, 502, cors);
+  }
+  const hasThread = Array.isArray(tweet.thread) && tweet.thread.length > 0;
+  const source = hasThread ? tweet.thread : [tweet];
+  const tweets = source.map((t) => {
+    if (typeof t === "string") return { text: t, author: handle };
+    const author = t.author && (t.author.screen_name || t.author.user_name || t.author.name);
+    return { text: t.text || "", author: author || handle };
+  });
+  const result = { id, handle, tweets };
+  if (!hasThread) {
+    result.note = "This post has no thread data; returning the single tweet.";
+  }
+  return json(result, 200, cors);
 }
