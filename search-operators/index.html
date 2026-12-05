@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X / Twitter Search Operators: The Complete List (2026) | TweetQuery</title>
+<meta name="description" content="Every X (Twitter) advanced search operator — from, to, since, until, min_faves, filter and more — explained with copy-paste examples. Free, current for 2026.">
+<link rel="canonical" href="https://tweetquery.com/search-operators/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"X (Twitter) Search Operators: The Complete List","description":"Every X (Twitter) advanced search operator — from, to, since, until, min_faves, filter and more — explained with copy-paste examples. Free, current for 2026.","author":{"@type":"Organization","name":"TweetQuery"},"publisher":{"@type":"Organization","name":"TweetQuery"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#reference">Operators</a>
+      <a href="../#recipes">Recipes</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Search Operators</div>
+  <h1>X (Twitter) Search Operators: The Complete List</h1>
+  <p class="lede">X supports far more search syntax than its own advanced search form exposes. Here's every operator that still works in 2026, grouped by what it does, each with a copy-paste example.</p>
+  <div class="updated">Updated December 2026</div>
+  <nav class="toc"><b>On this page</b><ul><li><a href="#words">Words</a></li><li><a href="#accounts">Accounts</a></li><li><a href="#engagement">Engagement</a></li><li><a href="#filters">Filters</a></li><li><a href="#dates">Dates</a></li><li><a href="#location">Location</a></li><li><a href="#sources-and-verification">Sources & verification</a></li></ul></nav>
+  <div class="body">
+<p>X's own search bar hides most of its power. Type these operators directly into the X search box, or use them in a <a href="/">search builder</a> that writes them for you. All examples below run as-is.</p>
+
+<h2 id="words">Words</h2>
+<ul>
+<li><code>term1 term2</code> — posts containing both words (AND is implicit).</li>
+<li><code>"exact phrase"</code> — posts containing the exact phrase.</li>
+<li><code>(one OR two)</code> — posts containing either word. OR must be uppercase.</li>
+<li><code>-term</code> — exclude posts containing the word.</li>
+<li><code>#hashtag</code> — posts with that hashtag.</li>
+<li><code>lang:en</code> — posts in a language (<code>lang:es</code>, <code>lang:ja</code>, …).</li>
+</ul>
+
+<h2 id="accounts">Accounts</h2>
+<ul>
+<li><code>from:handle</code> — posts sent by an account. The <code>@</code> is optional.</li>
+<li><code>to:handle</code> — posts sent to an account (replies aimed at it).</li>
+<li><code>@handle</code> — posts mentioning an account.</li>
+</ul>
+
+<h2 id="engagement">Engagement</h2>
+<ul>
+<li><code>min_faves:500</code> — posts with at least 500 likes.</li>
+<li><code>min_retweets:100</code> — at least 100 reposts.</li>
+<li><code>min_replies:25</code> — at least 25 replies.</li>
+</ul>
+<p>These are the least-documented operators and the most useful for cutting the long tail. See <a href="/search-by-engagement/">how to find a topic's biggest posts</a>.</p>
+
+<h2 id="filters">Filters</h2>
+<ul>
+<li><code>filter:replies</code> / <code>-filter:replies</code> — include or exclude replies.</li>
+<li><code>filter:retweets</code> / <code>-filter:retweets</code> — reposts.</li>
+<li><code>filter:quote</code> — quote posts.</li>
+<li><code>filter:images</code> / <code>filter:videos</code> / <code>filter:gifs</code> — media type.</li>
+<li><code>filter:links</code> / <code>-filter:links</code> — posts with or without links.</li>
+<li><code>-filter:replies -filter:retweets -filter:quote</code> — original posts only.</li>
+</ul>
+
+<h2 id="dates">Dates</h2>
+<ul>
+<li><code>since:2026-01-01</code> — posts from this date onward.</li>
+<li><code>until:2026-06-30</code> — posts up to this date.</li>
+</ul>
+<p>Dates use the <code>YYYY-MM-DD</code> format. Full walkthrough: <a href="/search-by-date/">how to search tweets by date</a>.</p>
+
+<h2 id="location">Location</h2>
+<ul>
+<li><code>near:"San Francisco"</code> — posts near a place.</li>
+<li><code>within:15mi</code> — within a radius of the location. Pair with <code>near:</code>.</li>
+</ul>
+
+<h2 id="sources">Sources &amp; verification</h2>
+<ul>
+<li><code>url:example.com</code> — posts linking a specific domain.</li>
+<li><code>filter:verified</code> — posts from verified accounts only.</li>
+</ul>
+
+<h2>Combining operators</h2>
+<p>Operators stack. The query below finds original posts by one account about a topic, with real traction, from a date window:</p>
+<pre><code>from:nytimes climate min_faves:500 since:2026-01-01 until:2026-06-30 -filter:replies</code></pre>
+<p>Hand-typing these is where quoting and minus signs usually break. A <a href="/">search builder</a> handles that for you.</p>
+
+  </div>
+  <div class="cta">
+    <h3>Build this search without the syntax</h3>
+    <p>Fill in the filters and TweetQuery writes the X search query for you — free, no account.</p>
+    <a href="../#builder"><button class="primary">Open the search builder</button></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>

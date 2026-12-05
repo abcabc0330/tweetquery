@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Search a Specific Account's Tweets (from: / to:) | TweetQuery</title>
+<meta name="description" content="Search all of someone's X (Twitter) posts — or posts to and mentioning them — with from:, to: and @. Includes combining with dates and engagement.">
+<link rel="canonical" href="https://tweetquery.com/search-account-tweets/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Search a Specific Account's Tweets","description":"Search all of someone's X (Twitter) posts — or posts to and mentioning them — with from:, to: and @. Includes combining with dates and engagement.","author":{"@type":"Organization","name":"TweetQuery"},"publisher":{"@type":"Organization","name":"TweetQuery"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#reference">Operators</a>
+      <a href="../#recipes">Recipes</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Search an Account</div>
+  <h1>How to Search a Specific Account's Tweets</h1>
+  <p class="lede">Want everything one person has posted about a topic — or every reply aimed at them? The from:, to: and @ operators do it, and they stack with dates and engagement.</p>
+  <div class="updated">Updated December 2026</div>
+  <nav class="toc"><b>On this page</b><ul><li><a href="#from:-—-posts-by-an-account">from: — posts by an account</a></li><li><a href="#to:-—-replies-to-an-account">to: — replies to an account</a></li><li><a href="#@-—-mentions">@ — mentions</a></li><li><a href="#search-one-account-on-a-topic">Search one account on a topic</a></li><li><a href="#find-someone's-old-posts">Find someone's old posts</a></li></ul></nav>
+  <div class="body">
+<p>The single most common advanced search is also the one X makes hardest: see everything one account has said about something.</p>
+
+<h2 id="from">from: — posts by an account</h2>
+<pre><code>from:nytimes</code></pre>
+<p>Returns posts sent <em>by</em> that account. The <code>@</code> is optional — <code>from:@nytimes</code> works the same.</p>
+
+<h2 id="to">to: — replies to an account</h2>
+<pre><code>to:elonmusk</code></pre>
+<p>Returns posts directed <em>at</em> that account — mostly replies.</p>
+
+<h2 id="mention">@ — mentions</h2>
+<pre><code>@jack climate</code></pre>
+<p>Returns posts that mention the account, whether or not they're replies.</p>
+
+<h2 id="topic">Search one account on a topic</h2>
+<p>Combine <code>from:</code> with a keyword:</p>
+<pre><code>from:nytimes climate</code></pre>
+<p>Add engagement and a date window to see only what actually landed:</p>
+<pre><code>from:nytimes climate min_faves:500 since:2026-01-01</code></pre>
+
+<h2 id="old">Find someone's old posts</h2>
+<p>Point <code>from:</code> at your own handle with a date range and it works as a personal archive search:</p>
+<pre><code>from:yourhandle since:2024-01-01 until:2024-12-31</code></pre>
+<p>A <a href="/">search builder</a> lets you fill in the handle, topic and dates as form fields instead of memorizing the syntax.</p>
+
+  </div>
+  <div class="cta">
+    <h3>Build this search without the syntax</h3>
+    <p>Fill in the filters and TweetQuery writes the X search query for you — free, no account.</p>
+    <a href="../#builder"><button class="primary">Open the search builder</button></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Find the Most-Liked Tweets (min_faves) | TweetQuery</title>
+<meta name="description" content="Find viral and high-engagement X (Twitter) posts with min_faves, min_retweets and min_replies. Thresholds, examples, and a free search builder.">
+<link rel="canonical" href="https://tweetquery.com/search-by-engagement/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Find the Most-Liked Posts on X","description":"Find viral and high-engagement X (Twitter) posts with min_faves, min_retweets and min_replies. Thresholds, examples, and a free search builder.","author":{"@type":"Organization","name":"TweetQuery"},"publisher":{"@type":"Organization","name":"TweetQuery"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#reference">Operators</a>
+      <a href="../#recipes">Recipes</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Search by Engagement</div>
+  <h1>How to Find the Most-Liked Posts on X</h1>
+  <p class="lede">min_faves is the least-documented and most useful search operator on X. Set a floor on likes, reposts or replies to cut the long tail and find what actually resonated.</p>
+  <div class="updated">Updated December 2026</div>
+  <nav class="toc"><b>On this page</b><ul><li><a href="#the-three-engagement-operators">The three engagement operators</a></li><li><a href="#picking-a-threshold">Picking a threshold</a></li><li><a href="#find-the-biggest-posts-on-a-topic">Find the biggest posts on a topic</a></li><li><a href="#find-what-landed-for-one-account">Find what landed for one account</a></li></ul></nav>
+  <div class="body">
+<p>Search a topic on X and you drown in low-engagement posts. The engagement operators fix that by setting a floor.</p>
+
+<h2 id="ops">The three engagement operators</h2>
+<ul>
+<li><code>min_faves:500</code> — at least 500 likes.</li>
+<li><code>min_retweets:100</code> — at least 100 reposts.</li>
+<li><code>min_replies:25</code> — at least 25 replies.</li>
+</ul>
+<p><code>min_faves</code> is the workhorse — likes are the broadest signal of reach.</p>
+
+<h2 id="threshold">Picking a threshold</h2>
+<p>Start high and lower it until you get a manageable number of results:</p>
+<ul>
+<li>Niche topic: <code>min_faves:50</code></li>
+<li>Broad topic: <code>min_faves:500</code></li>
+<li>Massive topic or event: <code>min_faves:5000</code></li>
+</ul>
+
+<h2 id="topic">Find the biggest posts on a topic</h2>
+<pre><code>climate min_faves:1000 -filter:replies</code></pre>
+<p>Excluding replies keeps only original posts, so you see what people <em>authored</em>, not the conversation around it.</p>
+
+<h2 id="account">Find what landed for one account</h2>
+<pre><code>from:handle min_faves:500</code></pre>
+<p>Great for competitive research — see a competitor's top-performing posts at a glance.</p>
+<p>Combine with a <a href="/search-by-date/">date range</a> to look at a specific campaign window. Or skip the syntax and use a <a href="/">search builder</a> with a min-likes field.</p>
+
+  </div>
+  <div class="cta">
+    <h3>Build this search without the syntax</h3>
+    <p>Fill in the filters and TweetQuery writes the X search query for you — free, no account.</p>
+    <a href="../#builder"><button class="primary">Open the search builder</button></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>

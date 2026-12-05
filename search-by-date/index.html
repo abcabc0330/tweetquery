@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Search Tweets by Date (since: / until:) | TweetQuery</title>
+<meta name="description" content="Search X (Twitter) for tweets from a specific date or date range using since: and until:. Step-by-step, with a free date-range search builder.">
+<link rel="canonical" href="https://tweetquery.com/search-by-date/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Search X (Twitter) by Date","description":"Search X (Twitter) for tweets from a specific date or date range using since: and until:. Step-by-step, with a free date-range search builder.","author":{"@type":"Organization","name":"TweetQuery"},"publisher":{"@type":"Organization","name":"TweetQuery"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#reference">Operators</a>
+      <a href="../#recipes">Recipes</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Search by Date</div>
+  <h1>How to Search X (Twitter) by Date</h1>
+  <p class="lede">X buries its date filter and never teaches the syntax. Here's how to pull tweets from a specific day, or between two dates, using the since: and until: operators.</p>
+  <div class="updated">Updated December 2026</div>
+  <nav class="toc"><b>On this page</b><ul><li><a href="#the-two-date-operators">The two date operators</a></li><li><a href="#search-a-single-day">Search a single day</a></li><li><a href="#search-a-date-range">Search a date range</a></li><li><a href="#combine-with-other-filters">Combine with other filters</a></li><li><a href="#why-the-date-filter-is-hidden">Why the date filter is hidden</a></li></ul></nav>
+  <div class="body">
+<p>X's date search is one of its most useful and least discoverable features. There's no date picker in the normal search bar — you have to know the operators.</p>
+
+<h2 id="ops">The two date operators</h2>
+<ul>
+<li><code>since:2026-01-01</code> — returns posts posted on or after January 1, 2026.</li>
+<li><code>until:2026-06-30</code> — returns posts up to and including June 30, 2026.</li>
+</ul>
+<p>Use the <code>YYYY-MM-DD</code> format. Both go straight into the X search box.</p>
+
+<h2 id="single">Search a single day</h2>
+<p>Set <code>since:</code> and <code>until:</code> to the same day:</p>
+<pre><code>earthquake since:2026-03-14 until:2026-03-14</code></pre>
+
+<h2 id="range">Search a date range</h2>
+<p>Different <code>since:</code> and <code>until:</code> values give you a window:</p>
+<pre><code>climate min_faves:100 since:2026-01-01 until:2026-03-31</code></pre>
+
+<h2 id="combine">Combine with other filters</h2>
+<p>Dates get powerful stacked with accounts and engagement:</p>
+<ul>
+<li><code>from:handle since:...</code> — everything one account said in a period.</li>
+<li><code>"event name" min_faves:500 since:...</code> — the biggest posts about an event as it happened.</li>
+<li><code>-filter:replies since:...</code> — original posts only, in a window.</li>
+</ul>
+
+<h2 id="why">Why the date filter is hidden</h2>
+<p>X's advanced search page exposes a date range, but you have to know where to find it — and it's easy to miss after the rebrand. Typing <code>since:</code> and <code>until:</code> directly is faster once you know them, and a <a href="/">search builder</a> gives you actual date pickers that write the syntax for you.</p>
+
+  </div>
+  <div class="cta">
+    <h3>Build this search without the syntax</h3>
+    <p>Fill in the filters and TweetQuery writes the X search query for you — free, no account.</p>
+    <a href="../#builder"><button class="primary">Open the search builder</button></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>
