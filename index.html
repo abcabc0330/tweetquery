@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twitter Advanced Search Builder — Free, No Signup | TweetQuery</title>
+<meta name="description" content="Turn X (Twitter)'s hidden search operators into a simple form: date range, account, engagement, media and more. Build the query, open it on X. Free, no account needed.">
+<link rel="canonical" href="https://tweetquery.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<style>
+:root{
+  --bg:#0b0f14; --panel:#121821; --panel2:#0f141c; --border:#1f2a37;
+  --text:#e7edf3; --muted:#8b98a8; --accent:#1d9bf0; --accent2:#0f6cbd;
+  --ok:#2ea043; --warn:#d29922; --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{
+  border-bottom:1px solid var(--border);
+  background:rgba(11,15,20,.85); backdrop-filter:blur(10px);
+  position:sticky; top:0; z-index:20;
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+nav a{color:var(--muted);margin-left:22px;font-size:14px}
+nav a:hover{color:var(--text);text-decoration:none}
+.hero{padding:56px 0 28px;text-align:center}
+.hero h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:0 0 14px;letter-spacing:-.03em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.badge{border:1px solid var(--border);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+.badge b{color:var(--text)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius)}
+.builder{margin:32px 0;padding:22px}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.bhead h2{margin:0;font-size:20px}
+.bactions{display:flex;gap:10px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:9px 16px;font-size:14px}
+button:hover{border-color:#33475e}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover{background:#1a8cd8}
+button.ghost{background:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.group{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:16px}
+.group h3{margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.group p.hint{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+input[type=text],input[type=number],input[type=date],select{
+  width:100%;background:#0b1017;border:1px solid var(--border);color:var(--text);
+  border-radius:8px;padding:9px 11px;font:14px/1.4 inherit;
+}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks{display:flex;flex-direction:column;gap:8px}
+.chk{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer;color:var(--text)}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
+.querybar{margin-top:20px}
+.querybar label{font-size:13px}
+.querybox{
+  display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;
+}
+#query{
+  flex:1 1 420px;background:#080c11;border:1px solid var(--border);border-radius:8px;
+  padding:12px 14px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:#9fd2ff;min-height:48px;word-break:break-all;
+}
+#query.empty{color:var(--muted)}
+.counts{color:var(--muted);font-size:12.5px;margin-top:8px}
+section.info{padding:26px 0}
+section.info h2{font-size:26px;margin:0 0 10px;letter-spacing:-.02em}
+section.info p{color:var(--muted);max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+td code{background:#080c11;border:1px solid var(--border);border-radius:5px;padding:2px 7px;font-size:13px;color:#9fd2ff;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.recipe{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:16px}
+.recipe h4{margin:0 0 6px;font-size:15px}
+.recipe p{margin:0;font-size:13.5px;color:var(--muted)}
+details{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+details p{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+footer{border-top:1px solid var(--border);margin-top:40px;padding:26px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.disclaimer{font-size:12.5px;color:#6b7787}
+@media(max-width:640px){
+  .hero{padding:38px 0 20px}
+  .builder{padding:16px}
+  nav a{margin-left:14px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="#builder">Search</a>
+      <a href="#reference">Operators</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>Search X like you mean it.<br>Build the query, <em>not</em> the syntax.</h1>
+    <p class="sub">X (Twitter)'s advanced operators — dates, accounts, engagement, media — turned into a form you can actually fill in. We write the query. You open it on X.</p>
+    <div class="badges">
+      <div class="badge"><b>23</b> filters</div>
+      <div class="badge"><b>$0</b> · no signup</div>
+      <div class="badge"><b>71</b> languages</div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="card builder" id="builder">
+      <div class="bhead">
+        <h2>Advanced Tweet Search</h2>
+        <div class="bactions">
+          <button class="ghost" id="reset">Reset</button>
+          <button class="primary" id="search">Search on X</button>
+        </div>
+      </div>
+      <div class="grid" id="groups"><!-- groups injected --></div>
+      <div class="querybar">
+        <label for="query">Your search query</label>
+        <div class="querybox">
+          <div id="query" class="empty">Start adding filters — your query appears here.</div>
+          <button class="primary" id="copy">Copy</button>
+        </div>
+        <div class="counts" id="counts">0 operators</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info wrap" id="what">
+    <h2>What is this?</h2>
+    <p>Twitter advanced search lets you narrow results by words, account, date range, engagement and media type instead of scrolling a keyword feed. This tool exposes all <b>23 filters</b> as form fields, writes the X search syntax for you, and opens the results on X. It's free, and you don't need an account.</p>
+    <div class="stats">
+      <div class="stat"><b>23</b><span>filters in one form</span></div>
+      <div class="stat"><b>$0</b><span>no signup, no card</span></div>
+      <div class="stat"><b>71</b><span>languages supported</span></div>
+    </div>
+  </section>
+
+  <section class="info wrap" id="reference">
+    <h2>Every filter and the operator it writes</h2>
+    <p>X supports far more search syntax than its own advanced form exposes. This table maps every field to the operator it builds, so you can read the query or type it yourself.</p>
+    <div class="tablewrap card">
+      <table>
+        <thead><tr><th>Field</th><th>Operator it writes</th></tr></thead>
+        <tbody>
+          <tr><td>Include all of these words</td><td><code>term1 term2</code></td></tr>
+          <tr><td>Exact phrase</td><td><code>"exact phrase"</code></td></tr>
+          <tr><td>Any of these words</td><td><code>(one OR two)</code></td></tr>
+          <tr><td>Exclude these words</td><td><code>-term</code></td></tr>
+          <tr><td>Hashtags</td><td><code>#tag</code></td></tr>
+          <tr><td>Language</td><td><code>lang:en</code></td></tr>
+          <tr><td>From these accounts</td><td><code>from:handle</code></td></tr>
+          <tr><td>To these accounts</td><td><code>to:handle</code></td></tr>
+          <tr><td>Mentioning these accounts</td><td><code>@handle</code></td></tr>
+          <tr><td>Min likes</td><td><code>min_faves:10</code></td></tr>
+          <tr><td>Min replies</td><td><code>min_replies:2</code></td></tr>
+          <tr><td>Min retweets</td><td><code>min_retweets:3</code></td></tr>
+          <tr><td>Original tweet only</td><td><code>-filter:replies -filter:retweets -filter:quote</code></td></tr>
+          <tr><td>Only replies</td><td><code>filter:replies</code></td></tr>
+          <tr><td>Only retweets</td><td><code>filter:retweets</code></td></tr>
+          <tr><td>Only quotes</td><td><code>filter:quote</code></td></tr>
+          <tr><td>Only images</td><td><code>filter:images</code></td></tr>
+          <tr><td>Only videos</td><td><code>filter:videos</code></td></tr>
+          <tr><td>Only GIFs</td><td><code>filter:gifs</code></td></tr>
+          <tr><td>Only with links</td><td><code>filter:links</code></td></tr>
+          <tr><td>No links</td><td><code>-filter:links</code></td></tr>
+          <tr><td>Date range</td><td><code>since:2026-01-01 until:2026-06-30</code></td></tr>
+          <tr><td>Location</td><td><code>near:"San Francisco" within:15mi</code></td></tr>
+          <tr><td>Target domains</td><td><code>url:example.com</code></td></tr>
+          <tr><td>Verified accounts only</td><td><code>filter:verified</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="info wrap" id="recipes">
+    <h2>Searches worth saving</h2>
+    <p>Combinations you'll set up once and reuse. Point them at your own brand, or at a topic you're researching.</p>
+    <div class="recipes">
+      <div class="recipe"><h4>Brand mentions nobody tagged</h4><p>Catches people talking about you without the @ or hashtag. Any of these words: your brand + misspellings. Exclude: your own handle.</p></div>
+      <div class="recipe"><h4>Posts that actually landed</h4><p>Skips the long tail. All of these words: your topic. Min likes: 500.</p></div>
+      <div class="recipe"><h4>Questions people are asking</h4><p>Any of these words: your category. All of these words: how, best, recommend.</p></div>
+      <div class="recipe"><h4>One account on a topic</h4><p>Everything a single account posted on a subject. From: the handle. All of these words: the topic.</p></div>
+      <div class="recipe"><h4>An event, as it happened</h4><p>Pins the search to a window. Exact phrase: the event. From/To date: the window.</p></div>
+      <div class="recipe"><h4>Verified sources only</h4><p>Tracing a claim. Verified accounts only: on. Target domains: the publication's domain.</p></div>
+    </div>
+  </section>
+
+  <section class="info wrap" id="faq">
+    <h2>Frequently asked</h2>
+    <details><summary>Is this free?</summary><p>Yes. No account, no card. Every filter is available to everyone.</p></details>
+    <details><summary>Do the results show here?</summary><p>No. We build the query and open it on X, which holds the actual posts. This keeps the tool free and avoids scraping.</p></details>
+    <details><summary>Do I need to log in?</summary><p>To use this builder, no. You'll only need an X account to view the results X serves.</p></details>
+    <details><summary>Why do some operators behave differently?</summary><p>X changes its search index over time. Date and engagement filters are best-effort on X's side; we write the correct syntax, X decides what it returns.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
