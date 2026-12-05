@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Twitter Tools — Hashtag, Bio & Handle Generators | TweetQuery</title>
+<meta name="description" content="Free X (Twitter) tools: generate hashtags, write a bio, and find an available handle. No account, no signup, instant results.">
+<link rel="canonical" href="https://tweetquery.com/tools/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Free Twitter Tools","itemListElement":[{"@type":"ListItem","position":1,"name":"Hashtag generator"},{"@type":"ListItem","position":2,"name":"Bio generator"},{"@type":"ListItem","position":3,"name":"Handle generator"}]}</script>
+<style>
+.tools{display:grid;grid-template-columns:1fr;gap:18px;margin:28px 0}
+.tool{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:22px}
+.tool h3{margin:0 0 4px;font-size:18px}
+.tool p.desc{margin:0 0 14px;color:var(--muted);font-size:14px}
+.tool .out{background:#080c11;border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-top:12px;font-size:14px;color:#c4ced9;min-height:44px;white-space:pre-wrap;word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.row input,.row select{flex:1 1 220px}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.hub a.card{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:16px;text-decoration:none;color:var(--text)}
+.hub a.card:hover{border-color:var(--accent)}
+.hub .card h4{margin:0 0 6px;font-size:15px}
+.hub .card p{margin:0;font-size:13px;color:var(--muted)}
+select.tone{background:#0b1017;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 11px;font:14px inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#guides">Guides</a>
+      <a href="./">Tools</a>
+      <a href="../pricing/">Pricing</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <h1>Free Twitter tools</h1>
+  <p class="lede">Quick utilities for your X (Twitter) account. No account, no signup, results are instant — everything runs in your browser.</p>
+
+  <div class="tools">
+
+    <div class="tool" id="hashtag-tool">
+      <h3>Hashtag generator</h3>
+      <p class="desc">Describe what you're posting about and get a set of hashtags to reach the right audience.</p>
+      <div class="row">
+        <input type="text" id="hash-in" placeholder="e.g. sourdough baking for beginners">
+        <button class="primary" id="hash-go">Generate</button>
+      </div>
+      <div class="chips" id="hash-out"></div>
+    </div>
+
+    <div class="tool" id="bio-tool">
+      <h3>Bio generator</h3>
+      <p class="desc">Say who you are and what you post, get a ready-to-paste bio.</p>
+      <div class="row">
+        <input type="text" id="bio-in" placeholder="e.g. indie game developer, I make pixel-art roguelikes">
+        <select class="tone" id="bio-tone">
+          <option value="friendly">Friendly</option>
+          <option value="professional">Professional</option>
+          <option value="witty">Witty</option>
+        </select>
+        <button class="primary" id="bio-go">Generate</button>
+      </div>
+      <div class="out" id="bio-out">Your bio appears here.</div>
+    </div>
+
+    <div class="tool" id="handle-tool">
+      <h3>Handle generator</h3>
+      <p class="desc">Get username ideas to try. X checks availability when you sign up or change your handle.</p>
+      <div class="row">
+        <input type="text" id="handle-in" placeholder="e.g. Maya Chen, photographer">
+        <button class="primary" id="handle-go">Generate</button>
+      </div>
+      <div class="chips" id="handle-out"></div>
+    </div>
+
+  </div>
+
+  <div class="body" style="max-width:780px">
+    <h2>How these work</h2>
+    <p>These three run entirely in your browser using word combinations and templates — no API, no waiting, and nothing you type leaves your device. That's why they're free and instant. For AI-written tweets that go deeper than templates, see our <a href="../pricing/">Pro plans</a> (in development).</p>
+    <p>Looking to <em>find</em> tweets rather than write them? The <a href="../">advanced search builder</a> is the main event — free, all 23 filters.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+<script>
+const $=(id)=>document.getElementById(id);
+const words=(s)=>s.toLowerCase().replace(/[^a-z0-9\s-]/g,'').split(/[\s-]+/).filter(w=>w.length>2);
+const cap=(w)=>w.charAt(0).toUpperCase()+w.slice(1);
+
+/* Hashtags */
+function genHashtags(){
+  const ws=words($('hash-in').value);
+  if(!ws.length){$('hash-out').innerHTML='';return;}
+  const set=new Set();
+  ws.forEach(w=>set.add(w));
+  // bigrams
+  for(let i=0;i<ws.length-1;i++) set.add(ws[i]+ws[i+1]);
+  // community modifiers
+  const mods=['daily','tips','beginner','community','life','hub','world','club','talks'];
+  ws.slice(0,4).forEach(w=>mods.forEach(m=>set.add(w+m)));
+  mods.slice(0,4).forEach(m=>set.add(m));
+  const tags=[...set].filter(t=>t.length>2&&t.length<=24).slice(0,18);
+  $('hash-out').innerHTML=tags.map(t=>`<span class="chip" data-tag="#${t}">#${cap(t)}</span>`).join('');
+  $('hash-out').querySelectorAll('.chip').forEach(c=>c.onclick=()=>copy(c.dataset.tag,c));
+}
+$('hash-go').onclick=genHashtags; $('hash-in').addEventListener('keydown',e=>{if(e.key==='Enter')genHashtags();});
+
+/* Bio */
+const BIO={
+  friendly:(d)=>[`${cap(d.split(',')[0])}. Sharing the journey, one post at a time. 🚀`,
+                 `${cap(d)}. Here for the wins, the fails, and everything in between.`,
+                 `Just here to talk about ${d.split(',')[0].toLowerCase()}. Come say hi.`],
+  professional:(d)=>[`${cap(d)}. Building in public and sharing what I learn.`,
+                 `${cap(d.split(',')[0])}. Posts on craft, process, and lessons learned.`,
+                 `Focused on ${d.split(',')[0].toLowerCase()}. Insights, updates, and honest takeaways.`],
+  witty:(d)=>[`${cap(d)} — and I have opinions about it.`,
+                 `${cap(d.split(',')[0])}. It's going great (it is not).`,
+                 `Professional overthinker. Topic: ${d.split(',')[0].toLowerCase()}.`]
+};
+function genBio(){
+  const d=$('bio-in').value.trim();
+  if(!d){$('bio-out').textContent='Your bio appears here.';return;}
+  const opts=BIO[$('bio-tone').value](d);
+  $('bio-out').textContent=opts[Math.floor(Math.random()*opts.length)];
+}
+$('bio-go').onclick=genBio;
+
+/* Handle */
+function genHandles(){
+  const raw=$('handle-in').value.toLowerCase().replace(/[^a-z0-9\s]/g,'');
+  const parts=raw.split(/\s+/).filter(Boolean);
+  if(!parts.length){$('handle-out').innerHTML='';return;}
+  const first=parts[0], last=parts[parts.length-1], topic=parts.find(p=>p.length>3)||first;
+  const ideas=new Set();
+  ideas.add(first+last); ideas.add(first+'_'+last); ideas.add(first+last[0]);
+  ideas.add('the'+first+last); ideas.add(first+'makes'); ideas.add(first+'builds');
+  ideas.add(topic+'with'+first); ideas.add(first+'on'+topic); ideas.add('its'+first);
+  ideas.add(first+topic[0]); ideas.add('hey'+first); ideas.add(topic+first);
+  const handles=[...ideas].filter(h=>h.length>=3&&h.length<=15).slice(0,12);
+  $('handle-out').innerHTML=handles.map(h=>`<span class="chip" data-tag="@${h}">@${h}</span>`).join('');
+  $('handle-out').querySelectorAll('.chip').forEach(c=>c.onclick=()=>copy(c.dataset.tag,c));
+}
+$('handle-go').onclick=genHandles; $('handle-in').addEventListener('keydown',e=>{if(e.key==='Enter')genHandles();});
+
+function copy(text,el){
+  const done=()=>{const old=el.textContent;el.style.borderColor='var(--ok)';el.textContent='Copied!';setTimeout(()=>{el.textContent=old;el.style.borderColor='';},900);};
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(done);else done();
+}
+</script>
+</body>
+</html>

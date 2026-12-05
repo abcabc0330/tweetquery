@@ -29,6 +29,7 @@ HEAD = """<!DOCTYPE html>
       <a href="{prefix}">Search</a>
       <a href="{prefix}#reference">Operators</a>
       <a href="{prefix}#recipes">Recipes</a>
+      <a href="{prefix}tools/">Tools</a>
       <a href="{prefix}pricing/">Pricing</a>
       <a href="{prefix}#faq">FAQ</a>
     </nav>
