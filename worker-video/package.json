@@ -1,0 +1,5 @@
+{
+  "name": "tweetquery-video",
+  "private": true,
+  "scripts": { "deploy": "wrangler deploy" }
+}

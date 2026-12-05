@@ -82,6 +82,34 @@ select.tone{background:#0b1017;border:1px solid var(--border);color:var(--text);
       <div class="chips" id="handle-out"></div>
     </div>
 
+    <div class="tool" id="shot-tool">
+      <h3>Tweet screenshot</h3>
+      <p class="desc">Paste a tweet's text and style a clean shareable image. Nothing is fetched — you control every word.</p>
+      <div class="row">
+        <input type="text" id="shot-name" placeholder="Display name (e.g. Maya Chen)">
+        <input type="text" id="shot-handle" placeholder="Handle (e.g. mayabuilds)">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <textarea id="shot-text" rows="4" placeholder="Paste the tweet text here…" style="flex:1 1 100%;background:#0b1017;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px;font:14px/1.5 inherit;resize:vertical"></textarea>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="shot-go">Render image</button>
+        <button class="ghost" id="shot-dl" disabled>Download PNG</button>
+      </div>
+      <div id="shot-out" style="margin-top:14px"></div>
+    </div>
+
+    <div class="tool" id="video-tool">
+      <h3>Video downloader</h3>
+      <p class="desc">Paste a public X post link and download its video. Runs on our server, not your device.</p>
+      <div class="row">
+        <input type="text" id="vid-in" placeholder="https://x.com/handle/status/123456789">
+        <button class="primary" id="vid-go">Get video</button>
+      </div>
+      <div class="out" id="vid-out">Paste a link to a public post that has a video.</div>
+    </div>
+
+
   </div>
 
   <div class="body" style="max-width:780px">
@@ -161,6 +189,70 @@ function copy(text,el){
   const done=()=>{const old=el.textContent;el.style.borderColor='var(--ok)';el.textContent='Copied!';setTimeout(()=>{el.textContent=old;el.style.borderColor='';},900);};
   if(navigator.clipboard)navigator.clipboard.writeText(text).then(done);else done();
 }
+
+/* Tweet screenshot: render an SVG card, export PNG */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function wrap(text,max){
+  const out=[];text.split('\n').forEach(line=>{
+    const words=line.split(' ');let cur='';
+    words.forEach(w=>{const t=cur?cur+' '+w:w;if(t.length>max){if(cur)out.push(cur);cur=w;}else cur=t;});
+    out.push(cur);
+  });return out;
+}
+let lastPng=null;
+function renderShot(){
+  const name=$('shot-name').value.trim()||'Anonymous';
+  const handle=($('shot-handle').value.trim()||'user').replace(/^@/,'');
+  const text=$('shot-text').value.trim();
+  if(!text){$('shot-out').innerHTML='<p style="color:var(--muted)">Enter some tweet text first.</p>';$('shot-dl').disabled=true;return;}
+  const W=600,pad=32,lines=wrap(text,48),lh=26;
+  const textH=lines.length*lh;
+  const H=pad+52+16+textH+pad+44;
+  const initials=name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const date=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  let body='';
+  lines.forEach((ln,i)=>{body+=`<text x="${pad}" y="${pad+52+16+lh*(i+1)-8}" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" fill="#0f1419">${esc(ln)}</text>`;});
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+    <rect width="${W}" height="${H}" rx="16" fill="#ffffff"/>
+    <rect x="${pad}" y="${pad}" width="40" height="40" rx="20" fill="#1d9bf0"/>
+    <text x="${pad+20}" y="${pad+26}" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#fff">${esc(initials)}</text>
+    <text x="${pad+52}" y="${pad+18}" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700" fill="#0f1419">${esc(name)}</text>
+    <text x="${pad+52}" y="${pad+36}" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" fill="#536471">@${esc(handle)}</text>
+    ${body}
+    <line x1="${pad}" y1="${H-pad-44+8}" x2="${W-pad}" y2="${H-pad-44+8}" stroke="#eff3f4"/>
+    <text x="${pad}" y="${H-pad-8}" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" fill="#536471">${date} · Free tweet screenshot from TweetQuery</text>
+  </svg>`;
+  const img=new Image();
+  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  img.onload=()=>{
+    const c=document.createElement('canvas');c.width=W*2;c.height=H*2;
+    const ctx=c.getContext('2d');ctx.scale(2,2);ctx.drawImage(img,0,0);
+    URL.revokeObjectURL(url);
+    lastPng=c.toDataURL('image/png');
+    $('shot-out').innerHTML=`<img src="${lastPng}" style="max-width:100%;border-radius:12px;border:1px solid var(--border)">`;
+    $('shot-dl').disabled=false;
+  };
+  img.src=url;
+}
+$('shot-go').onclick=renderShot;
+$('shot-dl').onclick=()=>{if(!lastPng)return;const a=document.createElement('a');a.href=lastPng;a.download='tweet-screenshot.png';a.click();};
+
+/* Video downloader (backend Worker) */
+const VID_API='https://tweetquery-video.<SUBDOMAIN>.workers.dev/api/video';
+$('vid-go').onclick=async()=>{
+  const link=$('vid-in').value.trim();
+  const out=$('vid-out');
+  if(!/https:\/\/(x|twitter)\.com\/.+\/status\/\d+/.test(link)){out.textContent='Paste a full link like https://x.com/handle/status/123456789';return;}
+  out.textContent='Resolving video…';
+  try{
+    const r=await fetch(VID_API+'?url='+encodeURIComponent(link));
+    const d=await r.json();
+    if(!d.videos||!d.videos.length){out.textContent=d.error||'No video found on that post.';return;}
+    out.innerHTML=d.videos.map((v,i)=>`<div style="margin:8px 0"><a href="${v.url}" target="_blank" rel="noopener" style="color:var(--accent)">Download video ${d.videos.length>1?(i+1):''} (${v.type}${v.width?' · '+v.width+'x'+v.height:''})</a></div>`).join('');
+  }catch(e){out.textContent='Could not reach the resolver. Try again in a moment.';}
+};
+
 </script>
 </body>
 </html>

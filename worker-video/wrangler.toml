@@ -1,0 +1,6 @@
+name = "tweetquery-video"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Deploy: npx wrangler deploy (from this dir)
+# CORS is open so the tools page can call it from tweetquery.pages.dev
