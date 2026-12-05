@@ -5,4 +5,9 @@
   <url><loc>https://tweetquery.com/search-by-date/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tweetquery.com/search-account-tweets/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tweetquery.com/search-by-engagement/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tweetquery.com/brand-monitoring/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/competitor-research/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/find-questions/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/journalist-verification/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweetquery.com/job-hunting/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

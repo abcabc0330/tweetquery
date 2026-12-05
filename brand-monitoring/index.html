@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twitter Search for Brand Monitoring (Track Mentions Free) | TweetQuery</title>
+<meta name="description" content="Track brand mentions on X (Twitter) for free with search operators — catch untagged mentions, filter complaints, and surface praise. No paid tool needed.">
+<link rel="canonical" href="https://tweetquery.com/brand-monitoring/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d9bf0'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Twitter Search for Brand Monitoring","description":"Track brand mentions on X (Twitter) for free with search operators — catch untagged mentions, filter complaints, and surface praise. No paid tool needed.","author":{"@type":"Organization","name":"TweetQuery"},"publisher":{"@type":"Organization","name":"TweetQuery"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Tweet<span>Query</span></div>
+    <nav>
+      <a href="../">Search</a>
+      <a href="../#reference">Operators</a>
+      <a href="../#recipes">Recipes</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page wrap">
+  <div class="breadcrumb"><a href="../">Home</a> / Brand Monitoring</div>
+  <h1>Twitter Search for Brand Monitoring</h1>
+  <p class="lede">You don't need a paid listening tool to see what people say about your brand. A handful of search operators catches untagged mentions, complaints and praise — free.</p>
+  <div class="updated">Updated December 2026</div>
+  <nav class="toc"><b>On this page</b><ul><li><a href="#catch-mentions-nobody-tagged">Catch mentions nobody tagged</a></li><li><a href="#separate-complaints-from-praise">Separate complaints from praise</a></li><li><a href="#watch-a-launch-window">Watch a launch window</a></li><li><a href="#excluding-your-own-noise">Excluding your own noise</a></li></ul></nav>
+  <div class="body">
+<p>Paid social-listening tools sell you a dashboard for something X's own search can do. The trick is combining a few operators into saved queries.</p>
+
+<h2 id="untagged">Catch mentions nobody tagged</h2>
+<p>Most people talk about a brand without using the @ or the hashtag. Search the brand name plus its common misspellings:</p>
+<pre><code>("yourbrand" OR "your brand" OR "yourbrande") -from:yourhandle</code></pre>
+<p>The <code>-from:yourhandle</code> removes your own posts so you only see what others say.</p>
+
+<h2 id="complaints">Separate complaints from praise</h2>
+<p>Stack an engagement floor to surface the posts with actual reach — that's where complaints travel:</p>
+<pre><code>"yourbrand" (angry OR broken OR refund OR "customer service") min_faves:50</code></pre>
+<p>Flip the words for praise: <code>(love OR amazing OR thanks)</code>. These are your testimonials.</p>
+
+<h2 id="launch">Watch a launch window</h2>
+<p>Pair brand monitoring with a <a href="/search-by-date/">date range</a> to see a product launch as it happened:</p>
+<pre><code>"yourbrand" since:2026-06-01 until:2026-06-08 min_faves:20 -filter:retweets</code></pre>
+
+<h2 id="noise">Excluding your own noise</h2>
+<ul>
+<li><code>-from:yourhandle</code> — drop your own posts.</li>
+<li><code>-filter:retweets</code> — drop people just resharing you.</li>
+<li><code>filter:verified</code> — only see what verified accounts say.</li>
+</ul>
+<p>A <a href="/">search builder</a> lets you save these as reusable filter sets instead of retyping them each week.</p>
+
+  </div>
+  <div class="cta">
+    <h3>Build this search without the syntax</h3>
+    <p>Fill in the filters and TweetQuery writes the X search query for you — free, no account.</p>
+    <a href="../#builder"><button class="primary">Open the search builder</button></a>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>© 2026 TweetQuery · A free advanced search builder for X.</div>
+    <div class="disclaimer">Not affiliated with X Corp. "X" and "Twitter" are trademarks of X Corp.</div>
+  </div>
+</footer>
+</body>
+</html>

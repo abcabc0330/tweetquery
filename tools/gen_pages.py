@@ -258,6 +258,167 @@ PAGES.append(dict(
 """
 ))
 
+
+# ---------- 5. Brand monitoring ----------
+PAGES.append(dict(
+  slug="brand-monitoring",
+  title="Twitter Search for Brand Monitoring (Track Mentions Free) | TweetQuery",
+  desc="Track brand mentions on X (Twitter) for free with search operators — catch untagged mentions, filter complaints, and surface praise. No paid tool needed.",
+  h1="Twitter Search for Brand Monitoring",
+  lede="You don't need a paid listening tool to see what people say about your brand. A handful of search operators catches untagged mentions, complaints and praise — free.",
+  crumb="Brand Monitoring",
+  toc=["Catch mentions nobody tagged","Separate complaints from praise","Watch a launch window","Excluding your own noise"],
+  body="""<p>Paid social-listening tools sell you a dashboard for something X's own search can do. The trick is combining a few operators into saved queries.</p>
+
+<h2 id="untagged">Catch mentions nobody tagged</h2>
+<p>Most people talk about a brand without using the @ or the hashtag. Search the brand name plus its common misspellings:</p>
+<pre><code>(\"yourbrand\" OR \"your brand\" OR \"yourbrande\") -from:yourhandle</code></pre>
+<p>The <code>-from:yourhandle</code> removes your own posts so you only see what others say.</p>
+
+<h2 id="complaints">Separate complaints from praise</h2>
+<p>Stack an engagement floor to surface the posts with actual reach — that's where complaints travel:</p>
+<pre><code>\"yourbrand\" (angry OR broken OR refund OR \"customer service\") min_faves:50</code></pre>
+<p>Flip the words for praise: <code>(love OR amazing OR thanks)</code>. These are your testimonials.</p>
+
+<h2 id="launch">Watch a launch window</h2>
+<p>Pair brand monitoring with a <a href="/search-by-date/">date range</a> to see a product launch as it happened:</p>
+<pre><code>\"yourbrand\" since:2026-06-01 until:2026-06-08 min_faves:20 -filter:retweets</code></pre>
+
+<h2 id="noise">Excluding your own noise</h2>
+<ul>
+<li><code>-from:yourhandle</code> — drop your own posts.</li>
+<li><code>-filter:retweets</code> — drop people just resharing you.</li>
+<li><code>filter:verified</code> — only see what verified accounts say.</li>
+</ul>
+<p>A <a href="/">search builder</a> lets you save these as reusable filter sets instead of retyping them each week.</p>
+"""
+))
+
+# ---------- 6. Competitor research ----------
+PAGES.append(dict(
+  slug="competitor-research",
+  title="Twitter Search for Competitor Research | TweetQuery",
+  desc="Research competitors on X (Twitter) for free: find their top content, complaints about them, and unmet customer needs with search operators.",
+  h1="Twitter Search for Competitor Research",
+  lede="See what a competitor's audience loves, what they complain about, and where the gaps are — using search operators, not a paid tool.",
+  crumb="Competitor Research",
+  toc=["Their top content","Complaints about them","Unmet needs","Comparisons"],
+  body="""<p>Competitive research on X is mostly three searches. All of them run free.</p>
+
+<h2 id="top">Their top content</h2>
+<p>Find what actually performed for a competitor with an engagement floor:</p>
+<pre><code>from:competitor min_faves:500 -filter:replies</code></pre>
+<p>That's their greatest hits — the formats and topics worth studying. Full how-to: <a href="/search-by-engagement/">find the most-liked posts</a>.</p>
+
+<h2 id="complaints">Complaints about them</h2>
+<pre><code>(\"competitor\") (broken OR scam OR cancel OR disappointed) -from:competitor</code></pre>
+<p>Their unhappy customers are your best sales intel — and your best ad copy.</p>
+
+<h2 id="needs">Unmet needs</h2>
+<pre><code>(\"competitor\" OR \"alternative to competitor\") (wish OR \"if only\" OR \"why can't\")</code></pre>
+<p>People literally write their product requirements into X. This surfaces them.</p>
+
+<h2 id="compare">Comparisons</h2>
+<pre><code>\"competitor\" \"alternative\"</code></pre>
+<p>See who's shopping for what you sell — and what they're comparing on.</p>
+"""
+))
+
+# ---------- 7. Find questions ----------
+PAGES.append(dict(
+  slug="find-questions",
+  title="How to Find Questions on Twitter (Content & Sales Research) | TweetQuery",
+  desc="Find the questions your audience is asking on X (Twitter) with the ? operator — great for content ideas, sales research and product feedback.",
+  h1="How to Find Questions on Twitter",
+  lede="People ask their questions on X before they ask anywhere else. The ? operator finds them — a goldmine for content ideas, sales research and product feedback.",
+  crumb="Find Questions",
+  toc=["The ? operator","Narrow to your niche","Find your audience's questions","Turn questions into content"],
+  body="""<p>Every question someone types into X is a topic asking to be answered. The <code>?</code> operator isolates them.</p>
+
+<h2 id="op">The ? operator</h2>
+<pre><code>\"how do I\" email marketing ?</code></pre>
+<p>X returns posts ending in a question mark that mention your terms. Combine a question word with your topic for the tightest results.</p>
+
+<h2 id="niche">Narrow to your niche</h2>
+<ul>
+<li><code>(how OR \"how do I\" OR best OR recommend) ? yourtopic</code> — how-to and recommendation asks.</li>
+<li><code>? yourtopic -filter:replies</code> — original questions, not answers.</li>
+<li><code>? yourtopic min_faves:20</code> — questions with enough reach to matter.</li>
+</ul>
+
+<h2 id="audience">Find your audience's questions</h2>
+<p>Add <code>-from:yourhandle</code> to exclude yourself, and a <a href="/search-by-date/">recent date window</a> to keep it fresh:</p>
+<pre><code>(\"anyone know\" OR \"how do I\" OR recommend) ? yourtopic since:2026-09-01 -from:yourhandle</code></pre>
+
+<h2 id="content">Turn questions into content</h2>
+<p>Each question is a post, a blog title, a video, or an FAQ entry. The most-asked ones are your next content calendar — and the words people actually use are your keywords.</p>
+"""
+))
+
+# ---------- 8. Journalists & verification ----------
+PAGES.append(dict(
+  slug="journalist-verification",
+  title="Twitter Search for Journalists & Fact-Checking | TweetQuery",
+  desc="Verify claims and find original sources on X (Twitter) with search operators — trace a claim to its first post, filter to first-hand accounts, search by location.",
+  h1="Twitter Search for Journalists & Fact-Checking",
+  lede="Tracing a claim to its source is a search problem. These operator combinations find the first post, filter out commentary, and surface first-hand accounts.",
+  crumb="For Journalists",
+  toc=["Find the original post","Filter to first-hand accounts","Verify with location","Verified sources only"],
+  body="""<p>Most verification workflows on X come down to narrowing by account, date, media and location. The operators make it repeatable.</p>
+
+<h2 id="original">Find the original post</h2>
+<p>Take a phrase from the claim and pin it to the window it appeared in:</p>
+<pre><code>\"exact quote from the claim\" since:2026-06-01 until:2026-06-03 min_faves:100 -filter:retweets</code></pre>
+<p>Excluding reposts leaves the people who <em>authored</em> it — the earliest one is your origin.</p>
+
+<h2 id="firsthand">Filter to first-hand accounts</h2>
+<ul>
+<li><code>-filter:retweets -filter:quote</code> — drop commentary, keep originals.</li>
+<li><code>filter:videos</code> — posts with on-the-ground footage.</li>
+<li><code>from:knownwitness</code> — a specific source you're tracking.</li>
+</ul>
+
+<h2 id="location">Verify with location</h2>
+<p>Pair <a href="/search-operators/">location operators</a> with a media filter to find posts filmed where the event happened:</p>
+<pre><code>near:\"City Name\" within:25mi filter:videos since:2026-06-01</code></pre>
+
+<h2 id="verified">Verified sources only</h2>
+<pre><code>\"claim keyword\" filter:verified url:reuters.com</code></pre>
+<p>Narrows to verified accounts linking a specific publication — useful when you need what an outlet actually reported, not the takes about it.</p>
+"""
+))
+
+# ---------- 9. Job hunting ----------
+PAGES.append(dict(
+  slug="job-hunting",
+  title="How to Search Twitter for Jobs (Find Hiring Posts) | TweetQuery",
+  desc="Find job openings on X (Twitter) posted by real people, not LinkedIn spam — search 'hiring' posts with filters for recency and original posts.",
+  h1="How to Search X for Jobs",
+  lede="Plenty of roles get posted on X by the actual hiring manager — no LinkedIn spam, no ghost jobs. The right search surfaces them while they're fresh.",
+  crumb="Job Hunting",
+  toc=["The core hiring search","Filter out the noise","Add your field","Catch them early"],
+  body="""<p>X has a parallel job market hiding in plain sight: founders and managers posting openings before they hit job boards. The trick is filtering out the engagement-farming reposts.</p>
+
+<h2 id="core">The core hiring search</h2>
+<pre><code>\"we're hiring\" -filter:replies since:2026-12-01</code></pre>
+<p>Excluding replies keeps original posts by people who can actually hire. A <a href="/search-by-date/">recent date window</a> keeps it fresh.</p>
+
+<h2 id="noise">Filter out the noise</h2>
+<ul>
+<li><code>"hiring" OR "we're looking for" OR "job opening" OR "joining us"</code> — widen the phrasing.</li>
+<li><code>-filter:retweets</code> — drop reshared posts, keep the poster.</li>
+<li><code>min_faves:5</code> — cuts the low-effort spam accounts.</li>
+</ul>
+
+<h2 id="field">Add your field</h2>
+<pre><code>(\"we're hiring\" OR \"looking for\") (engineer OR designer OR writer) -filter:replies since:2026-12-01</code></pre>
+
+<h2 id="early">Catch them early</h2>
+<p>Roles get flooded once they pick up engagement. Searching with a tight <code>since:</code> window means you see openings in their first hours — before the pile-on. Pair with your location if you're not remote:</p>
+<pre><code>\"we're hiring\" near:\"your city\" within:50mi since:2026-12-01</code></pre>
+"""
+))
+
 def build():
     for p in PAGES:
         canon = f"{SITE}/{p['slug']}/"
